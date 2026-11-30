@@ -166,3 +166,4 @@ botaoOlhoSenha?.addEventListener('click', () => {
   if (!senha) return;
   atualizarExibicao(senha.type === 'password');
 });
+

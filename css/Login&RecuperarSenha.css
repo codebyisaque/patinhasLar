@@ -153,6 +153,41 @@ body {
   transform: none;
 }
 
+.input-icone.erro-vazio input {
+  border-color: #ff746c;
+}
+
+.input-icone.erro-invalido input{
+  border-color: #ff746c;
+  border-style: dashed;
+}
+
+.mensagem-erro{
+  display: none;
+  color: #ff746c;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.mensagem-erro.ativo{
+  display: block;
+}
+
+.status-carregando{
+  display: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: #464646;
+  margin: 8px 0;
+}
+
+.status-carregando.ativo{
+  display: flex;
+}
+
 .lembrar-senha {
   display: flex;
   justify-content: space-between;

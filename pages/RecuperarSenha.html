@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="../css/Login&RecuperarSenha.css" />
   <title>Recuperação de senha</title>
@@ -13,22 +14,27 @@
   <main class="container">
     <h1>Esqueceu sua senha?</h1>
     <p>Não se preocupe! Vamos ajudar você a recuperar o acesso à sua conta para continuar fazendo parte dessa corrente de carinho pelos animais.</p>
-    <form>
+    <form novalidate>
       <div class="dado">
         <label for="email">E-mail cadastrado</label>
         <div class="input-icone">
           <i class="fa-regular fa-envelope"></i>
           <input placeholder="nome@exemplo.com" type="email" id="email" />
         </div>
+        <p id="erroEmail" class="mensagem-erro"></p>
       </div>
 
+      <div id="statusCarregando" class="status-carregando">
+        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+        <span>Aguarde. Não é necessário enviar novamente</span>
+      </div>
 
       <div class="lembrar-senha">
         <p>Informe o e-mail utilizado no seu cadastro para receber as instruções de recuperação.</p>
       </div>
 
       <div class="botao">
-        <button type="submit" class="btn-normal">Enviar instruções</button>
+        <button type="submit" class="btn-normal" id="btnEnviar">Enviar instruções</button>
       </div>
 
       <div class="registro">
@@ -36,6 +42,8 @@
       </div>
     </form>
   </main>
+
+  <script src="../js/script.js"></script>
 </body>
 
 </html>
