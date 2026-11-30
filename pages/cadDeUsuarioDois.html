@@ -62,6 +62,7 @@
                     type="radio"
                     name="situacao-moradia"
                     value="propia"
+                    checked
                   />
                   <span class="card">
                     <img src="../assets/img/icons/casacoracao.svg" alt="" />
@@ -76,6 +77,7 @@
                     type="radio"
                     name="situacao-moradia"
                     value="alugada"
+                    checked
                   />
                   <span class="card">
                     <img src="../assets/img/icons/casaestrela.svg" alt="" />
@@ -96,27 +98,32 @@
 
           <div class="securyte">
             <h2>Possui proteção contra fugas?</h2>
-            <div class="linha">
-              <div class="campo-sec">
-                <label class="opcao-card">
-                  <input type="checkbox" name="protecao" value="muro" />
-                  <span class="card"> Muros altos/Portão fechado </span>
-                </label>
-              </div>
-              <div class="campo-sec">
-                <label class="opcao-card">
-                  <input type="checkbox" name="protecao" value="tela" />
-                  <span class="card"
-                    >Telas de proteção nas janelas e sacadas(Para gatos)</span
+            <div class="opcoes">
+              <label class="opcao">
+                <input type="checkbox" name="protecao" value="muros" />
+                <span class="card">
+                  <span class="caixa"></span>
+                  <span class="texto">Muros altos / Portão fechado</span>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="checkbox" name="protecao" value="telas" />
+                <span class="card">
+                  <span class="caixa"></span>
+                  <span class="texto"
+                    >Telas de proteção nas janelas/sacadas (para gatos)</span
                   >
-                </label>
-              </div>
-              <div class="campo-sec">
-                <label class="opcao-card">
-                  <input type="checkbox" name="protecao" value="quintal" />
-                  <span class="card">Quintal grande e privado</span>
-                </label>
-              </div>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="checkbox" name="protecao" value="quintal" />
+                <span class="card">
+                  <span class="caixa"></span>
+                  <span class="texto">Quintal grande e privado</span>
+                </span>
+              </label>
             </div>
           </div>
         </section>
@@ -125,16 +132,34 @@
           <h2>Acolhimento</h2>
           <div class="resident">
             <h3>Todos os residentes estão de acordo com o lar temporário ?</h3>
-            <div class="linha">
+            <div class="linha-cadois">
               <div class="opcoes">
                 <label class="opcao">
-                  <input class="radio" type="radio" name="sim" value="sim" />
-                  <span class="card">Sim</span>
+                  <input
+                    class="radio"
+                    type="radio"
+                    name="sim"
+                    value="sim"
+                    checked
+                  />
+                  <span class="card"
+                    >Sim
+                    <span class="check">✓</span>
+                  </span>
                 </label>
 
                 <label class="opcao">
-                  <input class="radio" type="radio" name="nao" value="nao" />
-                  <span class="card">Não</span>
+                  <input
+                    class="radio"
+                    type="radio"
+                    name="nao"
+                    value="nao"
+                    checked
+                  />
+                  <span class="card"
+                    >Não
+                    <span class="check">✓</span>
+                  </span>
                 </label>
               </div>
             </div>
@@ -211,6 +236,12 @@
                 placeholder="Tenho uma gata adulta, com as vacinas em dia."
               />
             </label>
+          </div>
+
+          <div class="tipo-de-pet">
+            <h2>Que tipo de pet você quer adotar?</h2>
+            <p>Você pode selecionar mais de uma opção</p>
+            <div class="linha"></div>
           </div>
         </section>
       </form>
