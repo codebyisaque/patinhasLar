@@ -7,6 +7,7 @@
   box-sizing: 0;
   text-decoration: none;
 }
+
 body {
   background-color: #fff0e8;
   max-height: 1440px;
@@ -14,18 +15,11 @@ body {
 }
 
 input {
-  border: 2px solid gray;
+  border: 1px solid gray;
   border-radius: 10px;
   font-size: 16px;
   height: 20px;
   padding: 5px;
-}
-.adocao {
-  border: #ff746c solid 2px;
-  border-radius: 20px;
-  background-color: #ff746c;
-  height: 10px;
-  width: 15px;
 }
 
 label {
@@ -36,17 +30,23 @@ label {
 .conteiner h2,
 .conteiner h3,
 .conteiner span {
-  font-family: 'Fredoka', sans-serif;
+  font-family: 'Fredoka', 'nunito', sans-serif;
   font-weight: 700;
-  color: rgb(46 46 46 / 1);
+  color: #464646;
 }
 
 .conteiner p,
 .conteiner a,
-.conteiner h5,
 .conteiner input {
   font-family: 'Nunito', sans-serif;
-  font-weight: 300;
+  font-weight: normal;
+  color: #464646;
+}
+
+.conteiner h5{
+  font-family: 'nunito', 'fredoka', Arial, Helvetica, sans-serif;
+  color: #464646;
+  font-weight: bold;
 }
 
 header {
@@ -57,7 +57,7 @@ header {
   z-index: 100;
 }
 .conteiner {
-  border-radius: 24px;
+  border-radius: 40px;
   max-width: 1000px;
   background-color: white;
   margin: 0 auto;
@@ -69,7 +69,6 @@ header {
 .boasVindas {
   margin: 10px 20px;
   padding-bottom: 30px;
-  gap: 10px;
 }
 .boasVindas h1 {
   margin-top: 20px;
@@ -83,21 +82,18 @@ header {
   gap: 10px;
 }
 .boasVindas i {
-  color: darkgrey;
-  padding-bottom: 10px;
+  color: #46464680;
   font-weight: 200;
   line-height: 10px;
 }
-.boasVindas h3 {
-  margin-top: 10px;
-}
+
 .fotoPerfil {
   display: flex;
   align-items: center;
   gap: 24px;
 }
 .iconePerfil {
-  flex-shrink: 0;
+  margin-top: 20px;
   width: 120px;
   height: 120px;
 }
@@ -110,25 +106,29 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 12rem;
-  height: 1.5rem;
-  color: black;
+  width: 160px;
+  height: 40px;
+  color: #464646;
   background-color: #fff0e8;
-  border: #fff0e8 solid 5px;
-  border-radius: 10px;
+  border-radius: 12px;
   gap: 5px;
+  font-weight: bold;
 }
 
 .dados-pessoais {
   background-color: #fff0e8;
+  padding: 20px;
+  border-radius: 24px;
+}
+
+.dados-pessoais h5 {
   margin: 10px;
-  position: relative;
-  border: #fff0e8 solid 5px;
-  border-radius: 20px;
-  height: 10rem;
+  font-weight: bold;
 }
 .dados-pessoais .input-box input {
   width: 59.8rem;
+  height: 30px;
+  border-radius: 16px;
 }
 .linha {
   display: flex;
@@ -140,47 +140,60 @@ a {
 }
 .cpfNascimento input {
   width: 29rem;
+  height: 30px;
+  border-radius: 16px;
 }
 
 .contato {
   background-color: #fff0e8;
-  border: #fff0e8 solid 5px;
   border-radius: 20px;
-  margin: 10px;
-  height: 6rem;
+  margin: 30px 0px;
+  padding: 20px;
 }
 .contato input {
   width: 29rem;
+  height: 30px;
+  border-radius: 16px;
 }
 
 .address {
   background-color: #fff0e8;
   border: #fff0e8 solid 5px;
   border-radius: 20px;
-  height: 18rem;
-  margin: 10px;
+  margin: 30px 0px;
+  padding: 20px;
 }
 .address input {
-  width: 28.9rem;
+  width: 28rem;
+  height: 30px;
+  border-radius: 16px;
 }
 .grade {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 1px;
+  gap: 10px;
 }
+
+.complemento{
+  margin-top: 10px;
+}
+
 .complemento input {
-  width: 59.8rem;
+  width: 58rem;
+  height: 30px;
+  border-radius: 16px;
 }
 
 .seguranca {
-  margin: 10px;
   background-color: #fff0e8;
   border-radius: 20px;
-  border: #fff0e8 solid 5px;
-  height: 6rem;
+  padding: 20px;
 }
+
 .seguranca input {
-  width: 29rem;
+  width: 28rem;
+  height: 30px;
+  border-radius: 16px;
 }
 .campo-senha {
   position: relative;
@@ -200,15 +213,20 @@ a {
 }
 
 .continue {
-  display: block;
-  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  height: 56px;
   margin: 20px auto;
-  color: black;
   background-color: #fad383;
-  border: #fad383 solid 5px;
+  border: #464646 solid 1px;
   border-radius: 20px;
 }
-.conteiner .continue {
-  display: block;
-  margin: 32px auto 0;
+
+.continue a{
+  margin: 0px;
+  font-family: 'fredoka', 'nunito', Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
 }
