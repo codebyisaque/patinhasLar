@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../css/cadastroDeUsuario.css" />
+    <link rel="stylesheet" href="../css/cadDeUsuarioDois.css" />
     <title>Patinhas lar</title>
   </head>
   <body>
@@ -14,9 +14,8 @@
       <h1>Para oferecer lar temporario</h1>
       <p>Conte um pouco sobre o espaço e os cuidados que você pode oferecer</p>
       <form action="">
-
-      <section class="moradia-seguran">
-        <h2>Moradia e segurança</h2>
+        <section class="moradia-seguran">
+          <h2>Moradia e segurança</h2>
           <div class="linha-cadois">
             <div class="moradia">
               <h5>Tipo de moradia</h5>
@@ -24,6 +23,7 @@
               <div class="opcoes">
                 <label class="opcao">
                   <input
+                    class="radio"
                     type="radio"
                     name="tipo-moradia"
                     value="casa"
@@ -38,6 +38,7 @@
 
                 <label class="opcao">
                   <input
+                    class="radio"
                     type="radio"
                     name="tipo-moradia"
                     value="apartamento"
@@ -51,12 +52,17 @@
                 </label>
               </div>
             </div>
-          
+
             <div class="moradia-situacao">
               <h5>Sua moradia é</h5>
               <div class="opcoes">
                 <label class="opcao">
-                  <input type="radio" name="situacao-moradia" value="propia" />
+                  <input
+                    class="radio"
+                    type="radio"
+                    name="situacao-moradia"
+                    value="propia"
+                  />
                   <span class="card">
                     <img src="../assets/img/icons/casacoracao.svg" alt="" />
                     Própia
@@ -65,7 +71,12 @@
                 </label>
 
                 <label class="opcao">
-                  <input type="radio" name="situacao-moradia" value="alugada" />
+                  <input
+                    class="radio"
+                    type="radio"
+                    name="situacao-moradia"
+                    value="alugada"
+                  />
                   <span class="card">
                     <img src="../assets/img/icons/casaestrela.svg" alt="" />
                     Alugada
@@ -117,14 +128,13 @@
             <div class="linha">
               <div class="opcoes">
                 <label class="opcao">
+                  <input class="radio" type="radio" name="sim" value="sim" />
                   <span class="card">Sim</span>
-                  <input type="radio" name="sim" value="sim">
                 </label>
-                
-                
+
                 <label class="opcao">
+                  <input class="radio" type="radio" name="nao" value="nao" />
                   <span class="card">Não</span>
-                  <input type="radio" name="nao" value="nao">
                 </label>
               </div>
             </div>
@@ -135,22 +145,42 @@
             <div class="linha-cadois">
               <div class="opcoes">
                 <label class="opcao">
-                  <input type="radio" name="horas" value="igual-quatro-horas">
+                  <input
+                    class="radio"
+                    type="radio"
+                    name="horas"
+                    value="igual-quatro-horas"
+                  />
                   <span class="card">Até 4 horas</span>
                 </label>
 
                 <label class="opcao">
-                  <input type="radio" name="horas" value="entre-quatro-oito-horas">
+                  <input
+                    class="radio"
+                    type="radio"
+                    name="horas"
+                    value="entre-quatro-oito-horas"
+                  />
                   <span class="card">4 à 8 horas</span>
                 </label>
 
                 <label class="opcao">
-                  <input type="radio" name="horas" value="mais-de-oito-horas">
+                  <input
+                    class="radio"
+                    type="radio"
+                    name="horas"
+                    value="mais-de-oito-horas"
+                  />
                   <span class="card">Mais de 8 horas</span>
                 </label>
 
                 <label class="opcao">
-                  <input type="radio" name="horas" value="sempre-tem-alguem">
+                  <input
+                    class="radio"
+                    type="radio"
+                    name="horas"
+                    value="sempre-tem-alguem"
+                  />
                   <span class="card">Sempre há alguem em casa</span>
                 </label>
               </div>
@@ -160,34 +190,34 @@
           <div class="outos">
             <h2>Você possui outros animais</h2>
             <div class="linha">
-
               <div class="opcoes">
                 <label class="opcao">
-                  <input type="radio" name="outro" value="sim">
+                  <input class="radio" type="radio" name="outro" value="sim" />
                   <span class="card">Sim</span>
                 </label>
-                
-                
+
                 <label class="opcao">
-                  <input type="radio" name="outro" value="nao">
+                  <input class="radio" type="radio" name="outro" value="nao" />
                   <span class="card">Não</span>
                 </label>
-                
               </div>
-
             </div>
-          
-            <label><h5>Quais são? São cadastrados e vacinados? </h5>
-              <input type="text" name="outrospets" placeholder="Tenho uma gata adulta, com as vacinas em dia.">
+
+            <label
+              ><h5>Quais são? São cadastrados e vacinados?</h5>
+              <input
+                type="text"
+                name="outrospets"
+                placeholder="Tenho uma gata adulta, com as vacinas em dia."
+              />
             </label>
-            
           </div>
         </section>
       </form>
     </main>
 
     <footer id="footer-placeholder"></footer>
-    
+
     <script type="module" src="../js/script.js"></script>
     -->
   </body>
