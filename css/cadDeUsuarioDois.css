@@ -132,8 +132,44 @@ h5 {
 
 .acolhimento {
   background-color: #fff0e8;
-  border: #fff0e8 solid 5px;
+  border: #fff0e8 solid 8px;
   border-radius: 20px;
   margin: 20px;
   padding: 2px;
+}
+
+
+.resident .opcoes {
+  display: flex;
+  gap: 16px;
+  max-width: 600px;       /* largura total dos dois cards */
+}
+
+.resident .opcao {
+  flex: 1;                /* os dois dividem a largura igualmente */
+}
+
+.resident .card {
+  justify-content: space-between;  /* "Sim" à esquerda, check à direita */
+  width: 100%;
+  min-height: 48px;       /* altura do card */
+  box-sizing: border-box;
+}
+
+.opcoes-horas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: none;
+}
+
+.opcoes-horas .opcao {
+  min-width: 0;
+}
+
+.opcoes-horas .card {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
 }
