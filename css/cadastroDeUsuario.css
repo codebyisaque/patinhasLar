@@ -43,7 +43,7 @@ label {
   color: #464646;
 }
 
-.conteiner h5{
+.conteiner h5 {
   font-family: 'nunito', 'fredoka', Arial, Helvetica, sans-serif;
   color: #464646;
   font-weight: bold;
@@ -174,7 +174,7 @@ a {
   gap: 10px;
 }
 
-.complemento{
+.complemento {
   margin-top: 10px;
 }
 
@@ -224,7 +224,7 @@ a {
   border-radius: 20px;
 }
 
-.continue a{
+.continue a {
   margin: 0px;
   font-family: 'fredoka', 'nunito', Arial, Helvetica, sans-serif;
   font-weight: 700;
