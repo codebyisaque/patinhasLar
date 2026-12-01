@@ -135,13 +135,7 @@
             <div class="linha-cadois">
               <div class="opcoes">
                 <label class="opcao">
-                  <input
-                    class="radio"
-                    type="radio"
-                    name="sim"
-                    value="sim"
-                  
-                  />
+                  <input class="radio" type="radio" name="sim" value="sim" />
                   <span class="card"
                     >Sim
                     <span class="check">✓</span>
@@ -149,13 +143,7 @@
                 </label>
 
                 <label class="opcao">
-                  <input
-                    class="radio"
-                    type="radio"
-                    name="nao"
-                    value="nao"
-                    
-                  />
+                  <input class="radio" type="radio" name="nao" value="nao" />
                   <span class="card"
                     >Não
                     <span class="check">✓</span>
@@ -176,7 +164,8 @@
                     name="horas"
                     value="igual-quatro-horas"
                   />
-                  <span class="card">Até 4 horas
+                  <span class="card"
+                    >Até 4 horas
                     <span class="check">✓</span>
                   </span>
                 </label>
@@ -188,7 +177,8 @@
                     name="horas"
                     value="entre-quatro-oito-horas"
                   />
-                  <span class="card">4 à 8 horas
+                  <span class="card"
+                    >4 à 8 horas
                     <span class="check">✓</span>
                   </span>
                 </label>
@@ -200,7 +190,8 @@
                     name="horas"
                     value="mais-de-oito-horas"
                   />
-                  <span class="card">Mais de 8 horas
+                  <span class="card"
+                    >Mais de 8 horas
                     <span class="check">✓</span>
                   </span>
                 </label>
@@ -212,7 +203,8 @@
                     name="horas"
                     value="sempre-tem-alguem"
                   />
-                  <span class="card">Sempre há alguem em casa
+                  <span class="card"
+                    >Sempre há alguem em casa
                     <span class="check">✓</span>
                   </span>
                 </label>
@@ -226,18 +218,24 @@
               <div class="opcoes">
                 <label class="opcao">
                   <input class="radio" type="radio" name="outro" value="sim" />
-                  <span class="card">Sim</span>
+                  <span class="card"
+                    >Sim
+                    <span class="check">✓</span>
+                  </span>
                 </label>
 
                 <label class="opcao">
                   <input class="radio" type="radio" name="outro" value="nao" />
-                  <span class="card">Não</span>
+                  <span class="card"
+                    >Não
+                    <span class="check">✓</span>
+                  </span>
                 </label>
               </div>
             </div>
 
-            <label
-              ><h5>Quais são? São cadastrados e vacinados?</h5>
+            <label class="input-texto"
+              ><h3>Quais são? São cadastrados e vacinados?</h3>
               <input
                 type="text"
                 name="outrospets"
@@ -249,7 +247,92 @@
           <div class="tipo-de-pet">
             <h2>Que tipo de pet você quer adotar?</h2>
             <p>Você pode selecionar mais de uma opção</p>
-            <div class="linha"></div>
+
+            <div class="grid-tres">
+              <label class="opcao">
+                <input type="checkbox" name="tipo-pet" value="caes" />
+                <span class="card">
+                  <img src="../assets/img/icons/Cães.svg" alt="" />
+                  <span class="texto">Cães</span>
+                  <span class="check">✓</span>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="checkbox" name="tipo-pet" value="gatos" />
+                <span class="card">
+                  <img src="../assets/img/icons/gato.svg" alt="" />
+                  <span class="texto">Gatos</span>
+                  <span class="check">✓</span>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="checkbox" name="tipo-pet" value="filhotes" />
+                <span class="card">
+                  <img src="../assets/img/icons/Filhotes.svg" alt="" />
+                  <span class="texto">Filhotes</span>
+                  <span class="check">✓</span>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="checkbox" name="tipo-pet" value="idosos" />
+                <span class="card">
+                  <img src="../assets/img/icons/cruz.svg" alt="" />
+                  <span class="texto">Idosos</span>
+                  <span class="check">✓</span>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="checkbox" name="tipo-pet" value="deficientes" />
+                <span class="card">
+                  <img src="../assets/img/icons/cruz.svg" alt="" />
+                  <span class="texto">Deficientes</span>
+                  <span class="check">✓</span>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="checkbox" name="tipo-pet" value="medicacao" />
+                <span class="card">
+                  <img src="../assets/img/icons/cruz.svg" alt="" />
+                  <span class="texto">Uso de medicação contínua</span>
+                  <span class="check">✓</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="tempo-lar">
+            <h3>Tempo estimado de lar temporário</h3>
+
+            <div class="grid-tres">
+              <label class="opcao">
+                <input type="radio" name="tempo-lar" value="1-3-meses" />
+                <span class="card">
+                  <span class="texto">1 a 3 meses</span>
+                  <span class="check">✓</span>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="radio" name="tempo-lar" value="3-6-meses" />
+                <span class="card">
+                  <span class="texto">3 a 6 meses</span>
+                  <span class="check">✓</span>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="radio" name="tempo-lar" value="ate-achar-lar" />
+                <span class="card">
+                  <span class="texto">Até achar um lar</span>
+                  <span class="check">✓</span>
+                </span>
+              </label>
+            </div>
           </div>
         </section>
       </form>
