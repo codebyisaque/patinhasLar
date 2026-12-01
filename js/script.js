@@ -1,16 +1,57 @@
 // js/script.js
 
+function estaNaPastaPages() {
+  return window.location.pathname.includes('/pages/');
+}
+
+function obterPrefixoRaiz() {
+  return estaNaPastaPages() ? '../' : './';
+}
+
+function normalizarCaminhoRelativo(caminho) {
+  if (!caminho) return caminho;
+
+  // Ignora URLs externas, protocolos especiais, âncoras e caminhos absolutos
+  if (
+    /^(https?:\/\/|\/\/|mailto:|tel:|data:|#)/i.test(caminho) ||
+    caminho.startsWith('/')
+  ) {
+    return caminho;
+  }
+
+  // Remove ./ ou ../ iniciais para trabalhar com o caminho relativo à raiz do projeto
+  const caminhoLimpo = caminho.replace(/^(\.\/|\.\.\/)+/, '');
+  const prefixo = obterPrefixoRaiz();
+
+  return `${prefixo}${caminhoLimpo}`;
+}
+
+function ajustarCaminhosDoComponente(container) {
+  if (!container) return;
+
+  // Ajusta imagens e mídias dentro do componente
+  container.querySelectorAll('[src]').forEach((el) => {
+    const srcAtual = el.getAttribute('src');
+    if (srcAtual) {
+      el.setAttribute('src', normalizarCaminhoRelativo(srcAtual));
+    }
+  });
+
+  // Ajusta links e folhas de estilo dentro do componente
+  container.querySelectorAll('[href]').forEach((el) => {
+    const hrefAtual = el.getAttribute('href');
+    if (hrefAtual) {
+      el.setAttribute('href', normalizarCaminhoRelativo(hrefAtual));
+    }
+  });
+}
+
 function destacarMenuAtivo() {
   const paginaAtual = window.location.pathname.split('/').pop() || 'index.html';
-  const estaNaPastaPages = window.location.pathname.includes('/pages/');
 
   document.querySelectorAll('.header .menu-item').forEach((link) => {
     const href = link.getAttribute('href');
     if (!href) return;
-
-    if (!estaNaPastaPages && href.startsWith('../')) {
-      link.setAttribute('href', href.replace('../', './'));
-    }
 
     const paginaLink = href.split('/').pop();
 
@@ -26,11 +67,18 @@ function loadComponent(elementId, componentName) {
   const element = document.getElementById(elementId);
   if (!element) return;
 
-  const estaNaPastaPages = window.location.pathname.includes('/pages/');
-  const basePath = estaNaPastaPages ? '../components/' : 'components/';
-  const filePath = basePath + componentName;
+  // Evita refetch desnecessário se o mesmo componente já estiver carregado
+  if (element.dataset.loadedComponent === componentName) {
+    if (elementId === 'header-placeholder') {
+      destacarMenuAtivo();
+    }
+    return Promise.resolve();
+  }
 
-  fetch(filePath)
+  const basePath = estaNaPastaPages() ? '../components/' : 'components/';
+  const filePath = `${basePath}${componentName}`;
+
+  return fetch(filePath)
     .then((response) => {
       if (!response.ok) {
         throw new Error(`Não foi possível encontrar o arquivo: ${filePath}`);
@@ -39,13 +87,15 @@ function loadComponent(elementId, componentName) {
     })
     .then((html) => {
       element.innerHTML = html;
+      element.dataset.loadedComponent = componentName;
+      ajustarCaminhosDoComponente(element);
 
       if (elementId === 'header-placeholder') {
         destacarMenuAtivo();
       }
     })
     .catch((error) => {
-      console.error('Erro:', error);
+      console.error('Erro ao carregar componente:', error);
     });
 }
 
@@ -56,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const usuarioLogado = sessionStorage.getItem('usuarioLogado') === 'true';
   loadComponent(
     'header-placeholder',
-    usuarioLogado ? 'headerlogado.html' : 'header.html',
+    usuarioLogado ? 'headerlogado.html' : 'header.html'
   );
 
   // Lógica da tela de login
@@ -66,12 +116,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function atualizarHeader() {
     const camposPreenchidos =
-      email?.value.trim().length > 0 || senha?.value.trim().length > 0;
+      (email?.value.trim().length || 0) > 0 ||
+      (senha?.value.trim().length || 0) > 0;
     const logado = sessionStorage.getItem('usuarioLogado') === 'true';
 
     loadComponent(
       'header-placeholder',
-      camposPreenchidos || logado ? 'headerlogado.html' : 'header.html',
+      camposPreenchidos || logado ? 'headerlogado.html' : 'header.html'
     );
   }
 
@@ -87,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Lógica do olho da senha (movida para cá onde 'senha' já existe!)
+  // Lógica do olho da senha
   const botaoOlhoSenha = document.getElementById('OlhoSenha');
   const iconeOlho = botaoOlhoSenha?.querySelector('i');
 
