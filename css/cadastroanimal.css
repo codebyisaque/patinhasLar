@@ -9,6 +9,11 @@
   font-family: 'Nunito', sans-serif;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
 body {
   background-color: #FFF0E8;
   display: flex;

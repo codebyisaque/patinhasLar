@@ -9,6 +9,11 @@
   font-family: 'Fredoka', sans-serif;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
 body {
   background-color: #FFF0E8;
   min-height: 100vh;
@@ -135,6 +140,12 @@ body {
   background-color: #e8bc68;
   letter-spacing: 0.02rem;
   transform: scale(1.03);
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 40px;
+  }
 }
 
 @media (max-width: 768px) {

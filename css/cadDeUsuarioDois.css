@@ -575,36 +575,7 @@ h5 {
   font-weight: 700;
 }
 
-@media (max-width: 900px) {
-  .header {
-    top: 16px;
-    width: calc(100% - 32px);
-    height: 64px;
-    margin: 0 auto;
-  }
-
-  .logo {
-    width: 70px;
-    margin-left: 20px;
-  }
-
-  .logo img {
-    max-width: 100%;
-  }
-
-  .menu ul {
-    gap: 18px;
-  }
-
-  .menu,
-  .menu-cadastro {
-    font-size: 13px;
-  }
-
-  .cadastre-se {
-    margin-right: 20px;
-  }
-
+@media (max-width: 1024px) {
   .conteiner {
     width: calc(100% - 32px);
     margin-top: 100px;
@@ -626,15 +597,7 @@ h5 {
   }
 }
 
-@media (max-width: 560px) {
-  .header {
-    height: 56px;
-  }
-
-  .menu {
-    display: none;
-  }
-
+@media (max-width: 768px) {
   .conteiner {
     width: calc(100% - 20px);
     margin-top: 88px;
@@ -672,5 +635,35 @@ h5 {
 
   .card {
     min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .conteiner {
+    width: calc(100% - 16px);
+    margin-top: 84px;
+    padding: 16px 12px;
+  }
+
+  .moradia-seguran,
+  .acolhimento {
+    padding: 16px 12px;
+  }
+
+  .titulo {
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .opcoes-horas,
+  .resident .opcoes,
+  .outos .linha .opcoes,
+  .tipo-de-pet .grid-tres,
+  .tempo-lar .grid-tres {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .btn-criar {
+    padding: 12px 16px;
   }
 }

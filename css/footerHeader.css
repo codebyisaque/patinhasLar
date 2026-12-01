@@ -11,10 +11,16 @@
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
   text-decoration: none;
   outline: none;
   text-transform: none;
   list-style: none;
+}
+
+img,
+svg {
+  max-width: 100%;
 }
 
 /* Header */
@@ -76,6 +82,10 @@ button{
   text-underline-offset: 25%;
   letter-spacing: 0.02rem;
   transform: scale(1.01);
+}
+
+.imagem-conta{
+  fill: white;
 }
 
 .menu-item {
@@ -278,9 +288,8 @@ footer {
   transform: scale(1.1);
 }
 
-/* Itens novos do menu: invisíveis no desktop */
-.menu-toggle,
-.menu-hamburguer {
+/* O painel compartilha o layout do header no desktop */
+.btn-hamburguer {
   display: none;
 }
 
@@ -306,8 +315,8 @@ footer {
   }
 }
 
-/* ---------- Até 1023px (tablets) ---------- */
-@media (max-width: 1023px) {
+/* ---------- Até 1024px (tablets) ---------- */
+@media (max-width: 1024px) {
 
   /* Header */
   .logo {
@@ -348,8 +357,8 @@ footer {
   }
 }
 
-/* ---------- Até 767px (celulares) ---------- */
-@media (max-width: 767px) {
+/* ---------- Até 768px (celulares) ---------- */
+@media (max-width: 768px) {
 
   /* Header compacto */
   .header {
@@ -366,26 +375,18 @@ footer {
     align-items: center;
   }
 
-  /* Botão hambúrguer */
-  .menu-toggle {
-    display: block;
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
-  .menu-hamburguer {
+  .btn-hamburguer {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 5px;
-    align-self: stretch;
-    padding: 0 24px 0 16px;
-    cursor: pointer;
+    gap: 6px;
+    width: 48px;
+    height: 48px;
+    margin-right: 12px;
+    border-radius: 50%;
   }
 
-  .menu-hamburguer span {
+  .btn-hamburguer span {
     display: block;
     width: 28px;
     height: 3px;
@@ -394,30 +395,29 @@ footer {
     transition: 0.3s ease;
   }
 
-  .menu-toggle:focus-visible+.menu-hamburguer {
+  .btn-hamburguer:focus-visible {
     outline: 2px solid var(--amarelo);
-    border-radius: 32px;
+    outline-offset: 2px;
   }
 
-  /* Hambúrguer vira X quando aberto */
-  .menu-toggle:checked+.menu-hamburguer span:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
+  .btn-hamburguer[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
   }
 
-  .menu-toggle:checked+.menu-hamburguer span:nth-child(2) {
+  .btn-hamburguer[aria-expanded="true"] span:nth-child(2) {
     opacity: 0;
   }
 
-  .menu-toggle:checked+.menu-hamburguer span:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
+  .btn-hamburguer[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
   }
 
-  /* Painel do menu: fechado por padrão, aberto quando o checkbox está marcado */
+  /* Menu e botão de cadastro ficam no painel expansível */
   .menu-painel {
     display: none;
   }
 
-  .menu-toggle:checked~.menu-painel {
+  .menu-painel.aberto {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -427,12 +427,21 @@ footer {
     left: 0;
     right: 0;
     padding: 32px 24px;
-    background-color: var(--cor-principal);
+    background-color: #fffaf0;
     border-radius: 32px;
+    box-sizing: border-box;
   }
 
   .menu {
     font-size: 1.375rem;
+    font-family: 'Nunito', Arial, sans-serif;
+  }
+
+  .menu-item,
+  .menu-cadastro,
+  .imagem-conta {
+    color: #3d3a39;
+    fill:#3d3a39
   }
 
   .menu ul {
@@ -442,11 +451,23 @@ footer {
   }
 
   .cadastre-se {
+    width: 100%;
     margin-right: 0;
+    justify-content: center;
+  }
+
+  .menuLogado {
+    width: min(268px, calc(100vw - 32px));
+  }
+
+  .containerMenu {
+    width: 100%;
+    min-width: 0;
   }
 
   .menu-cadastro {
     font-size: 1.25rem;
+    font-family: 'Nunito', Arial, sans-serif;
   }
 
   /* Footer: logo e redes em linhas próprias, os dois menus lado a lado */
@@ -469,6 +490,57 @@ footer {
   .menu-footer a,
   .sobre-footer a {
     padding: 4px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    width: calc(100% - 24px);
+    height: 60px;
+    margin: 12px auto;
+  }
+
+  .logo {
+    width: 58px;
+    margin-left: 16px;
+  }
+
+  .btn-hamburguer {
+    width: 44px;
+    height: 44px;
+    margin-right: 8px;
+  }
+
+  .menu-painel.aberto {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+
+  footer {
+    gap: 20px 24px;
+    padding: 32px 16px;
+  }
+
+  .logo-footer {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .logo-footer-patinha {
+    margin-left: 12px;
+  }
+
+  .menu-footer,
+  .sobre-footer {
+    font-size: 1rem;
+  }
+
+  .patinha {
+    font-size: 1.25rem;
+  }
+
+  .adocao {
+    font-size: 0.875rem;
   }
 }
 

@@ -7,6 +7,11 @@
   box-sizing: border-box;
 }
 
+img,
+svg {
+max-width: 100%;
+}
+
 body {
   background-color: #f9ebe5;
   color: #464646;
@@ -494,5 +499,30 @@ grid-template-columns: 1fr;
 .salvar.final button.salvar {
 width: 100%;
 max-width: 320px;
+}
+}
+
+@media (max-width: 480px) {
+main {
+width: calc(100% - 16px);
+margin: 72px auto 20px;
+padding: 18px 12px;
+border-radius: 18px;
+}
+.container-padrao {
+padding: 16px 12px;
+}
+.usuario-botoes {
+flex-direction: column;
+}
+.foto .area-upload,
+.foto .area-cancelar {
+width: 100%;
+}
+.foto-acoes {
+width: 100%;
+}
+.area-termos {
+align-items: flex-start;
 }
 }

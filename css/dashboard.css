@@ -7,6 +7,11 @@
   box-sizing: border-box;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
 body {
   background-color: #FDECE2;
   color: #464646;
@@ -435,6 +440,14 @@ aside {
 
 /* Responsividade: Tablets estreitos */
 @media (max-width: 768px) {
+  .dashboard-container {
+    width: calc(100% - 32px);
+  }
+
+  aside {
+    flex-direction: column;
+  }
+
   .perfilclaudia {
     padding: 24px;
   }
@@ -458,7 +471,7 @@ aside {
 }
 
 /* Responsividade: Celulares */
-@media (max-width: 580px) {
+@media (max-width: 480px) {
   header {
     top: 16px;
     width: 92%;
@@ -534,10 +547,6 @@ aside {
 
   .linha-divisoria {
     margin-bottom: 28px;
-  }
-
-  aside {
-    flex-direction: column;
   }
 
   .dicas {

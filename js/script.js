@@ -166,6 +166,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// Menu hambúrguer do header carregado dinamicamente
+document.addEventListener('click', (event) => {
+  const botaoMenu = event.target.closest('.btn-hamburguer');
+  const menuPainel = document.querySelector('.menu-painel');
+  const botaoAtual = document.querySelector('.btn-hamburguer');
+
+  if (!menuPainel || !botaoAtual) return;
+
+  if (botaoMenu) {
+    const aberto = menuPainel.classList.toggle('aberto');
+    botaoAtual.setAttribute('aria-expanded', String(aberto));
+    botaoAtual.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    return;
+  }
+
+  if (!menuPainel.contains(event.target) || event.target.closest('a')) {
+    menuPainel.classList.remove('aberto');
+    botaoAtual.setAttribute('aria-expanded', 'false');
+    botaoAtual.setAttribute('aria-label', 'Abrir menu');
+  }
+});
+
 // Dropdown do perfil no header logado
 document.addEventListener('click', (event) => {
   const btnPerfil = event.target.closest('#btnPerfil');

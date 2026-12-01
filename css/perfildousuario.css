@@ -8,6 +8,11 @@
   box-sizing: border-box;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
 body {
   background-color: #FFF0E8;
   display: flex;
@@ -459,5 +464,36 @@ gap: 10px;
 }
 main > section:not(.perfil, .atualizado, .infopessoal) {
 padding: 20px 16px;
+}
+}
+
+@media (max-width: 480px) {
+main {
+width: calc(100% - 16px);
+margin: 84px auto 20px;
+padding: 18px 12px;
+}
+.perfilclaudia {
+grid-template-columns: minmax(0, 1fr);
+grid-template-rows: auto;
+justify-items: center;
+text-align: center;
+}
+.fotodeperfil,
+.perfilclaudia h2,
+.perfilclaudia h3,
+.btn-cadastrar {
+grid-column: 1;
+grid-row: auto;
+justify-self: center;
+}
+.btn-cadastrar {
+width: 100%;
+white-space: normal;
+padding: 10px 16px;
+}
+.contato,
+.endereco {
+padding: 16px 12px;
 }
 }

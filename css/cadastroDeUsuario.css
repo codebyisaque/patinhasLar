@@ -4,14 +4,19 @@
 * {
   margin: 0;
   padding: 0;
-  box-sizing: 0;
+  box-sizing: border-box;
   text-decoration: none;
 }
 
 body {
   background-color: #fff0e8;
-  max-height: 1440px;
+  min-height: 100vh;
   margin: 0 auto;
+}
+
+img,
+svg {
+  max-width: 100%;
 }
 
 input {
@@ -20,6 +25,8 @@ input {
   font-size: 16px;
   height: 20px;
   padding: 5px;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 label {
@@ -58,6 +65,7 @@ header {
 }
 .conteiner {
   border-radius: 40px;
+  width: calc(100% - 40px);
   max-width: 1000px;
   background-color: white;
   margin: 0 auto;
@@ -78,7 +86,7 @@ header {
 .boasVindas p {
   font-weight: 300;
   padding-bottom: 10px;
-  line-height: 10px;
+  line-height: 1.4;
   gap: 10px;
 }
 .boasVindas i {
@@ -89,6 +97,7 @@ header {
 
 .fotoPerfil {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 24px;
 }
@@ -126,20 +135,23 @@ a {
   font-weight: bold;
 }
 .dados-pessoais .input-box input {
-  width: 59.8rem;
+  width: 100%;
   height: 30px;
   border-radius: 16px;
 }
 .linha {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
 }
 .campo {
   display: flex;
+  flex: 1 1 240px;
   flex-direction: column;
+  min-width: 0;
 }
 .cpfNascimento input {
-  width: 29rem;
+  width: 100%;
   height: 30px;
   border-radius: 16px;
 }
@@ -151,7 +163,7 @@ a {
   padding: 20px;
 }
 .contato input {
-  width: 29rem;
+  width: 100%;
   height: 30px;
   border-radius: 16px;
 }
@@ -164,13 +176,13 @@ a {
   padding: 20px;
 }
 .address input {
-  width: 28rem;
+  width: 100%;
   height: 30px;
   border-radius: 16px;
 }
 .grade {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -179,7 +191,7 @@ a {
 }
 
 .complemento input {
-  width: 58rem;
+  width: 100%;
   height: 30px;
   border-radius: 16px;
 }
@@ -191,15 +203,17 @@ a {
 }
 
 .seguranca input {
-  width: 28rem;
+  width: 100%;
   height: 30px;
   border-radius: 16px;
 }
 .campo-senha {
   position: relative;
+  flex: 1 1 240px;
+  min-width: 0;
 }
 .campo-senha input {
-  width: 26rem;
+  width: 100%;
   border-radius: 10px;
   padding-right: 45px;
 }
@@ -229,4 +243,93 @@ a {
   font-family: 'fredoka', 'nunito', Arial, Helvetica, sans-serif;
   font-weight: 700;
   font-size: 1.125rem;
+}
+
+@media (max-width: 1024px) {
+  .conteiner {
+    width: calc(100% - 32px);
+    padding: 28px;
+  }
+
+  .boasVindas {
+    margin: 10px 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .conteiner {
+    margin-top: 100px;
+    margin-bottom: 48px;
+    padding: 24px;
+    border-radius: 28px;
+  }
+
+  .boasVindas {
+    padding-bottom: 20px;
+  }
+
+  .boasVindas p {
+    line-height: 1.4;
+  }
+
+  .linha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .continue {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .conteiner {
+    width: calc(100% - 24px);
+    margin-top: 88px;
+    padding: 20px 16px;
+    border-radius: 22px;
+  }
+
+  .boasVindas {
+    margin: 8px 0;
+  }
+
+  .fotoPerfil {
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .iconePerfil {
+    width: 76px;
+    height: 76px;
+  }
+
+  .fotoTexto {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  .linha,
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dados-pessoais,
+  .contato,
+  .address,
+  .seguranca {
+    padding: 16px;
+  }
+
+  .continue {
+    height: auto;
+    min-height: 52px;
+    padding: 10px 16px;
+  }
+
+  .continue a {
+    text-align: center;
+    font-size: 1rem;
+  }
 }
