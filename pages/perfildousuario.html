@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/perfildousuario.css">
+  <title>Perfil do usuário</title>
+</head>
+
+<body>
+  <header id="header-placeholder"></header>
+  <main>
+    <section class="perfil">
+      <div class="titulo">
+        <h1>Perfil do usuário</h1>
+        <p>Visualização do cadastro e compromissos do lar temporário</p>
+      </div>
+      <a class="btn-editar" href="../pages/editarperfil.html">Editar perfil</a>
+    </section>
+    <section class="atualizado" id="banner-atualizado">
+      <h2 class="titulos">Perfil atualizado com sucesso!</h2>
+      <p>Suas alterações foram salvas.</p>
+    </section>
+    <section class="perfilclaudia">
+      <div class="fotodeperfil">
+        <span class="fotopessoa"></span>
+      </div>
+      <h2>Claudia Santos</h2>
+      <h3 id="view-localizacao"><span class="icone-local"></span>São Paulo, SP</h3>
+      <a href="../pages/cadastrodoanimal.html" class="btn-cadastrar"> <span class="mais"></span>Cadastrar um animal</a>
+    </section>
+    <section class="duas-colunas infopessoal"><!--Quando fazer o css, editar todos os section para ficar com o fundo branco menos o info pessoal pq é separado, colocar nas divs-->
+      <div class="contato">
+        <h2>Contato</h2>
+        <h3>WhatsApp/Telefone:</h3>
+        <p id="view-telefone">(11) 91234-5678</p><br>
+        <h3>E-mail:</h3>
+        <p id="view-email">claudia.santos@email.com</p>
+      </div>
+      <div class="endereco">
+        <h2>Endereço</h2>
+        <h3>Estado/Cidade:</h3>
+        <p id="view-estado-cidade"> SP, São Paulo</p><br>
+        <h3>CEP:</h3>
+        <p id="view-cep"> 00012-345</p>
+        <h3>Rua:</h3>
+        <p id="view-rua"> Rua dos Bobos, N° 0, Bairro dos Limoeiros</p>
+      </div>
+    </section>
+    <section class="sobremoradia">
+      <h2>Moradia e segurança</h2>
+      <h3>Tipo de moradia</h3>
+      <div class="duas-colunas moradia">
+        <div data-grupo="tipo-moradia" data-valor="casa"><p><span class="icone-casa"></span>Casa</p></div>
+        <div data-grupo="tipo-moradia" data-valor="apto"><p><span class="icone-apartamento"></span>Apartamento</p></div>
+      </div>
+      <h3>Sua moradia é</h3>
+      <div class="duas-colunas tipo">
+        <div data-grupo="posse-moradia" data-valor="propria"><p><span class="icone-casacoracao"></span>Própria</p></div>
+        <div data-grupo="posse-moradia" data-valor="alugada"><p><span class="icone-casaestrela"></span>Alugada</p></div>
+      </div>
+      <h3>Possui proteção contra fugas?</h3>
+      <div class="protecao">
+        <div>
+          <input type="checkbox" id="muros">
+          <label for="muros">Muros altos/Portão fechado</label>
+        </div>
+        <div>
+          <input type="checkbox" id="telas">
+          <label for="telas">Telas de proteção nas janelas/sacadas</label>
+        </div>
+        <div>
+          <input type="checkbox" id="quintal">
+          <label for="quintal">Quintal grande e privado</label>
+        </div>
+      </div>
+    </section>
+    <section class="acolhimento">
+      <h2>Acolhimento</h2>
+      <h3>Todos os residentes estão de acordo com o lar temporário?</h3>
+      <div class="duas-colunas lartemporario">
+        <div data-grupo="acordo-residentes" data-valor="sim"><p><span class="icone-certo"></span>Sim</p></div>
+        <div data-grupo="acordo-residentes" data-valor="nao"><p><span class="icone-x"></span>Não</p></div>
+      </div>
+      <h3>Quantas horas por dia o pet ficará sozinho?</h3>
+      <div class="sozinho">
+        <div data-grupo="horas-sozinho" data-valor="quatro"><p>Até 4 horas máx.</p></div>
+        <div data-grupo="horas-sozinho" data-valor="oito"><p>4 à 8 horas</p></div>
+        <div data-grupo="horas-sozinho" data-valor="maisoito"><p>Mais de 8 horas</p></div>
+        <div data-grupo="horas-sozinho" data-valor="sempre"><p>Sempre há alguém em casa</p></div>
+      </div>
+      <h3>Possui outros animais?</h3>
+      <div class="duas-colunas outrosanimais">
+        <div data-grupo="outros-animais" data-valor="sim"><p><span class="icone-certo"></span>Sim</p></div>
+        <div data-grupo="outros-animais" data-valor="nao"><p><span class="icone-x"></span>Não</p></div>
+      </div>
+    </section>
+    <section class="pets">
+      <h3>Que tipo de pet você tem a condição de acolher?</h3>
+      <div class="tiposdepets">
+        <div data-pet="caes"><p><span class="icone-cachorro"></span>Cães</p></div>
+        <div data-pet="gatos"><p><span class="icone-gato"></span>Gatos</p></div>
+        <div data-pet="filhotes"><p><span class="icone-pote"></span>Filhotes</p></div>
+        <div data-pet="idosos"><p><span class="icone-saude"></span>Idosos</p></div>
+        <div data-pet="medicacao"><p><span class="icone-saude"></span>Uso de medicação contínua</p></div>
+        <div data-pet="deficientes"><p><span class="icone-saude"></span>Deficientes</p></div>
+      </div>
+      <h3>Tempo estimado de lar temporário</h3>
+      <div class="tempo">
+        <div data-grupo="tempo-lar" data-valor="tres"><p>1 a 3 meses</p></div>
+        <div data-grupo="tempo-lar" data-valor="seis"><p>3 a 6 meses</p></div>
+        <div data-grupo="tempo-lar" data-valor="lar"><p>Até achar um lar</p></div>
+      </div>
+      <div class="termo">
+        <input type="checkbox" id="termos">
+        <label for="termos">Li e aceito os Termos de Compromisso e Responsabilidade para Lar Temporário</label>
+      </div>
+    </section>
+  </main>
+  <footer id="footer-placeholder"></footer>
+  <script src="../js/script.js"></script>
+</body>
+
+</html>

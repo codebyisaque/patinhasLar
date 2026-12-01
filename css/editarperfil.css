@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
-
 * {
   margin: 0;
   padding: 0;
@@ -18,33 +17,13 @@ body {
 }
 
 main {
-  width: 100%;
+  width: calc(100% - 40px);
   max-width: 1208px;
-  margin-top: 150px;
-  margin-left: 115px;
-  margin-right: 115px;
-  margin-bottom: 40px;
+  margin: 150px auto 40px;
   background-color: #ffffff;
   border-radius: 50px;
   padding: 40px 30px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-}
-
-.input-cancelar, .input-escondido, .tipo-moradia input[type="radio"],
-.moradia input[type="radio"],
-.selecao input[type="radio"],
-.tempo input[type="radio"],
-.lartemporario input[type="radio"],
-.pet input[type="checkbox"] {
-  display: none;
-}
-
-.usuario {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 24px;
-  gap: 15px;
 }
 
 h1 {
@@ -66,14 +45,35 @@ h3 {
   margin-top: 18px;
   margin-bottom: 10px;
 }
-label, p {
+
+label,
+p {
   font-family: "Nunito", sans-serif;
   font-size: 0.8rem;
 }
 
-span{
+span {
   font-family: "Nunito", sans-serif;
   font-size: 0.9rem;
+}
+
+.input-cancelar,
+.input-escondido,
+.tipo-moradia input[type="radio"],
+.moradia input[type="radio"],
+.selecao input[type="radio"],
+.tempo input[type="radio"],
+.lartemporario input[type="radio"],
+.pet input[type="checkbox"] {
+  display: none;
+}
+
+.usuario {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 15px;
 }
 
 .usuario-botoes {
@@ -82,54 +82,57 @@ span{
 }
 
 .area-cancelar,
-.btn-salvar {
+button.salvar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 165px;
   height: 40px;
   border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
-.area-cancelar{
+.area-cancelar {
   padding: 10px 24px;
-  background-color: #fff;
+  background-color: #ffffff;
   border: 1px solid #464646;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: bold;
-  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
-.usuario .area-cancelar:hover{
-  border-color: red;
-  color: red;
-  transition: 0.3s ease;
-  letter-spacing: 0.02rem;
-  font-size: 0.9rem;
+.usuario .area-cancelar:hover {
+  border-color: #e53935;
+  color: #e53935;
+  background-color: #fff5f5;
 }
 
 button.salvar {
   padding: 10px 24px;
   background-color: #FF746C;
-  color: #fff;
+  color: #ffffff;
   border: 1px solid #FF746C;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
   box-shadow: 0 8px 10px -12px #464646;
 }
 
-button.salvar:hover{
+button.salvar:hover {
   background-color: #FF8680;
-  transition: 0.3s ease;
+  border-color: #FF8680;
   letter-spacing: 0.02rem;
+  transition: 0.3s ease;
 }
 
 .usuario .salvar a {
   text-decoration: none;
+}
+
+.salvar.final {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 24px;
 }
 
 .foto {
@@ -144,7 +147,7 @@ button.salvar:hover{
   height: 100px;
   border-radius: 50%;
   background-color: #FFF0E8;
-  border: 1px solid rgba(70, 70, 70, 1);
+  border: 1px solid #464646;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -157,27 +160,14 @@ button.salvar:hover{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 4px;
-  margin-bottom: 4px;
+  margin: 4px 0;
   gap: 6px;
   width: 135px;
   height: auto;
   padding: 6px 12px;
   font-size: 12px;
-  background-color: #fff;
+  background-color: #ffffff;
   border: 1px solid #464646;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.foto .area-upload,
-.foto .area-cancelar {
-  display: inline-block;
-  width: 130px;
-  padding: 6px 12px;
-  text-align: center;
-  background-color: #fff;
-  border: 1px solid  rgba(70, 70, 70, 1);
   border-radius: 6px;
   cursor: pointer;
 }
@@ -222,15 +212,25 @@ input[type="tel"],
 input[type="number"] {
   width: 100%;
   padding: 10px 14px;
-  background-color: #fff;
+  background-color: #ffffff;
   border: 1px solid #464646;
   border-radius: 8px;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.9rem;
+  color: #464646;
   outline: none;
 }
 
-input:focus {
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus {
   border: 2px solid #464646;
   background-color: #FFFAFA;
+}
+
+.outros-animais #detalhes {
+  margin-top: 12px;
 }
 
 .tipo-moradia,
@@ -247,35 +247,9 @@ input:focus {
   gap: 10px;
 }
 
-.lartemporario {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.tipo-moradia label,
-.moradia label,
-.selecao label,
-.tempo label,
-.lartemporario label {
-  display: block;
-  width: 100%;
-  padding: 10px;
-  background-color: #fff;
-  border: 1px solid #464646;
-  border-radius: 8px;
-  text-align: center;
-  cursor: pointer;
-}
-
-input[type="radio"]:checked + label,
-.pet input[type="checkbox"]:checked + label {
-  border-color: #FF746C;
-  background-color: #FFC7C4;
-  font-weight: 800;
-}
-
-.protecao {
+.lartemporario,
+.protecao,
+.pet {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
@@ -285,7 +259,7 @@ input[type="radio"]:checked + label,
   display: flex;
   align-items: center;
   gap: 8px;
-  background-color: #fff;
+  background-color: #ffffff;
   border: 1px solid #464646;
   border-radius: 8px;
   padding: 10px 12px;
@@ -293,46 +267,14 @@ input[type="radio"]:checked + label,
 
 .protecao input[type="checkbox"] {
   accent-color: #FF746C;
-  width: 22px;
-  height: 22px;
-}
-
-.outros-animais #detalhes {
-  margin-top: 12px;
-}
-
-.pet {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.pet label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 6px 12px;
-  background-color: #fff;
-  border: 1px solid #464646;
-  border-radius: 8px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
-.area-termos {
-  margin-top: 22px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  font-weight: bold;
-}
-
-.area-termos input[type="checkbox"] {
-  accent-color: #FF746C;
-  width: 16px;
-  height: 16px;
+.protecao label {
+  cursor: pointer;
 }
 
 .tipo-moradia label,
@@ -351,165 +293,206 @@ input[type="radio"]:checked + label,
   border-radius: 8px;
   text-align: center;
   cursor: pointer;
+  background-color: #ffffff;
+  border: 1px solid #464646;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+input[type="radio"]:checked + label,
+.pet input[type="checkbox"]:checked + label {
+  border-color: #FF746C;
+  background-color: #FFC7C4;
+  font-weight: 800;
+}
+
+.area-termos {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+font-size: 0.8rem;
+font-weight: 700;
+}
+.area-termos input[type="checkbox"] {
+accent-color: #FF746C;
+width: 16px;
+height: 16px;
+flex-shrink: 0;
+cursor: pointer;
+}
+.area-termos label {
+cursor: pointer;
 }
 
 .icone-avatar {
-  background-image: url("../assets/img/icons/avatarperfil.svg");
-  display: inline-block;
-  width: 80px;
-  height: 80px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+background-image: url("../assets/img/icons/avatarperfil.svg");
+display: inline-block;
+width: 80px;
+height: 80px;
+background-size: contain;
+background-repeat: no-repeat;
+background-position: center;
 }
 
-.icone-mais{
-  background-image: url("../assets/img/icons/+.svg");
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+.icone-avatar.com-foto {
+width: 100%;
+height: 100%;
+background-size: cover;
+border-radius: 50%;
 }
 
-.icone-lapis{
-  background-image: url("../assets/img/icons/lapis.svg");
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+.icone-mais,
+.icone-lapis,
+.icone-lixo,
+.icone-casa,
+.icone-apartamento,
+.icone-casacoracao,
+.icone-casaestrela,
+.icone-certo,
+.icone-x,
+.icone-cachorro,
+.icone-gato,
+.icone-pote,
+.icone-saude {
+display: inline-block;
+background-size: contain;
+background-repeat: no-repeat;
+background-position: center;
+flex-shrink: 0;
 }
 
-.icone-lixo{
-  background-image: url("../assets/img/icons/lixo.svg");
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+.icone-mais {
+background-image: url("../assets/img/icons/+.svg");
+width: 7px;
+height: 7px;
+}
+
+.icone-lapis {
+background-image: url("../assets/img/icons/lapis.svg");
+width: 12px;
+height: 12px;
+}
+
+.icone-lixo {
+background-image: url("../assets/img/icons/lixo.svg");
+width: 12px;
+height: 12px;
+}
+
+.icone-casa,
+.icone-apartamento,
+.icone-casacoracao,
+.icone-casaestrela,
+.icone-certo,
+.icone-x {
+width: 20px;
+height: 20px;
 }
 
 .icone-casa {
-  background-image: url("../assets/img/icons/casa.svg");
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/casa.svg");
 }
 
 .icone-apartamento {
-  background-image: url("../assets/img/icons/apartamento.svg");
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/apartamento.svg");
 }
 
 .icone-casacoracao {
-  background-image: url("../assets/img/icons/casacoracao.svg");
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/casacoracao.svg");
 }
 
 .icone-casaestrela {
-  background-image: url("../assets/img/icons/casaestrela.svg");
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/casaestrela.svg");
 }
 
 .icone-certo {
-  background-image: url("../assets/img/icons/certo.svg");
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/certo.svg");
 }
 
 .icone-x {
-  background-image: url("../assets/img/icons/x.svg");
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/x.svg");
+}
+
+.icone-cachorro,
+.icone-gato,
+.icone-pote,
+.icone-saude {
+width: 18px;
+height: 18px;
 }
 
 .icone-cachorro {
-  background-image: url("../assets/img/icons/cachorro.svg");
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/cachorro.svg");
 }
 
 .icone-gato {
-  background-image: url("../assets/img/icons/gato.svg");
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/gato.svg");
 }
 
 .icone-pote {
-  background-image: url("../assets/img/icons/poteracao.svg");
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/poteracao.svg");
 }
 
 .icone-saude {
-  background-image: url("../assets/img/icons/cruz.svg");
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/cruz.svg");
 }
 
-.salvar.final {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin-top: 24px;
+/* Tablets e telas médias (até 1024px) */
+@media (max-width: 1024px) {
+main {
+width: calc(100% - 40px);
+margin: 100px auto 32px;
+padding: 30px 24px;
+border-radius: 30px;
+}
+.tempo,
+.pet,
+.protecao {
+grid-template-columns: repeat(2, 1fr);
+}
 }
 
+/* Celulares (até 768px) */
+@media (max-width: 768px) {
+main {
+width: calc(100% - 24px);
+margin: 80px auto 24px;
+padding: 24px 16px;
+border-radius: 20px;
+}
+.usuario {
+flex-direction: column;
+}
+.usuario-botoes {
+width: 100%;
+}
+.usuario-botoes .cancelar,
+.usuario-botoes .salvar,
+.area-cancelar,
+button.salvar {
+width: 100%;
+}
+.foto {
+flex-direction: column;
+align-items: flex-start;
+}
+.foto-acoes {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+.duas-colunas,
+.tipo-moradia,
+.moradia,
+.selecao,
+.tempo,
+.lartemporario,
+.protecao,
+.pet {
+grid-template-columns: 1fr;
+}
+.salvar.final button.salvar {
+width: 100%;
+max-width: 320px;
+}
+}

@@ -17,11 +17,9 @@ body {
 }
 
 main {
+  width: calc(100% - 40px);
   max-width: 1270px;
-  margin-top: 100px;
-  margin-left: 115px;
-  margin-right: 115px;
-  width: 100%;
+  margin: 100px auto 40px;
   padding: 40px 30px;
   border-radius: 50px;
   color: #464646;
@@ -39,20 +37,17 @@ label {
   font-family: "Nunito", sans-serif;
 }
 
-.perfil,
-body>section {
-  width: 100%;
-}
-
 .perfil {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 15px;
+  gap: 16px;
 }
 
 .perfil .titulo h1 {
-  font-size: 2, 6rem;
+  font-size: 2.6rem;
   font-weight: 700;
 }
 
@@ -62,6 +57,10 @@ body>section {
 }
 
 .btn-editar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   background-color: #FF746C;
   color: #FFFFFF;
   border: none;
@@ -72,21 +71,35 @@ body>section {
   cursor: pointer;
   box-shadow: 0 8px 10px -12px #464646;
   font-family: "Fredoka", Arial, Helvetica, sans-serif;
+  transition: background-color 0.25s ease;
 }
 
 .btn-editar:hover {
   background-color: #FF8680;
-  transition: 0.3s ease;
   letter-spacing: 0.02rem;
+  transition: 0.3s ease;
 }
 
-main>section:not(.perfil, .atualizado, .infopessoal) {
+.atualizado {
+  display: none;
+  background-color: rgba(255, 116, 108, 0.25);
+  border: 1.5px solid #FF746C;
+  border-radius: 16px;
+  padding: 18px 24px;
+  margin-bottom: 20px;
+}
+
+.atualizado h2 {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+main > section:not(.perfil, .atualizado, .infopessoal) {
   background-color: #FFFFFF;
   border-radius: 20px;
-  padding: 25px 25px;
+  padding: 25px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  margin-top: 15px;
-  margin-bottom: 15px;
+  margin: 15px 0;
 }
 
 section h2 {
@@ -111,11 +124,6 @@ section h3 {
 
 .fotodeperfil {
   grid-row: 1 / 3;
-  width: 72px;
-  height: 72px;
-}
-
-.fotodeperfil {
   position: relative;
   width: 80px;
   height: 80px;
@@ -130,37 +138,6 @@ section h3 {
   background-image: url("../assets/img/icons/fotoperfil.svg");
   background-size: cover;
   background-position: center;
-}
-
-.input-file-oculto {
-  display: none;
-}
-
-.camera-btn {
-  position: absolute;
-  bottom: -2px;
-  right: -2px;
-  z-index: 99;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: #FF746C;
-  border: 3px solid #ffffff;
-  cursor: pointer;
-}
-
-.camera-btn img {
-  width: 20px;
-  height: 20x;
-}
-
-.camera-btn:hover {
-  background-color: #FF8680;
-  transform: scale(1.05);
-  transition: 0.2s ease;
 }
 
 .perfilclaudia h2 {
@@ -197,7 +174,7 @@ section h3 {
 .btn-cadastrar {
   color: #464646;
   font-family: "Nunito", sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   grid-column: 3;
   grid-row: 1 / 3;
   align-self: center;
@@ -210,18 +187,17 @@ section h3 {
   text-decoration: none;
   padding: 10px 30px;
   border-radius: 25px;
-  font-weight: 700;
   font-size: 1rem;
-  text-decoration: none;
   white-space: nowrap;
   width: fit-content;
   box-shadow: 0 8px 10px -12px #464646;
+  transition: background-color 0.25s ease;
 }
 
 .btn-cadastrar:hover {
-  transition: 0.3s ease;
-  letter-spacing: 0.02rem;
   background-color: #FDDC98;
+  letter-spacing: 0.02rem;
+  transition: 0.3s ease;
 }
 
 .mais {
@@ -252,9 +228,8 @@ section h3 {
 .infopessoal h3 {
   display: inline-block;
   font-size: 1rem;
-  margin: 0 0 8px 0;
+  margin: 0 4px 8px 0;
   font-weight: 700;
-  margin-right: 4px;
 }
 
 .infopessoal p {
@@ -276,19 +251,20 @@ section h3 {
 }
 
 .tiposdepets,
-.tempo {
+.tempo,
+.protecao {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 15px;
 }
 
-.moradia>div,
-.tipo>div,
-.lartemporario>div,
-.sozinho>div,
-.outrosanimais>div,
-.tiposdepets>div,
-.tempo>div {
+.moradia > div,
+.tipo > div,
+.lartemporario > div,
+.sozinho > div,
+.outrosanimais > div,
+.tiposdepets > div,
+.tempo > div {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -296,7 +272,7 @@ section h3 {
   font-family: "Nunito", sans-serif;
   border: 1px solid #464646;
   border-radius: 10px;
-  padding: 15px 15px;
+  padding: 15px;
   background-color: #FFFFFF;
   text-align: center;
   font-size: 1rem;
@@ -313,30 +289,10 @@ section h3 {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
 }
 
-.casa,
-.alugada,
-.lartemporario .sim,
-.quatro,
-.outrosanimais .nao,
-.caes,
-.gatos,
-.filhotes,
-.medicacao,
-.deficientes,
-.seis {
-  background-color: #FAD383 !important;
-  font-weight: 800;
-}
-
-.protecao {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.protecao>div {
+.protecao > div {
   border: 1px solid #464646;
   border-radius: 8px;
   padding: 10px 12px;
@@ -354,145 +310,154 @@ section h3 {
   cursor: default;
   user-select: none;
 }
-
 .protecao input[type="checkbox"],
 .termo input[type="checkbox"] {
-  accent-color: #FAD383;
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
+accent-color: #FAD383;
+width: 17px;
+height: 17px;
+flex-shrink: 0;
+}
+.termo {
+margin-top: 22px;
+display: flex;
+align-items: center;
+gap: 10px;
+font-size: 0.9rem;
+font-weight: 700;
 }
 
-.termo {
-  margin-top: 22px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-  font-weight: 700;
+/* Destaque aplicado pelo JS nos itens ativos */
+.selecionado {
+background-color: #FAD383 !important;
+font-weight: 800;
+}
+
+.icone-casa,
+.icone-apartamento,
+.icone-casacoracao,
+.icone-casaestrela,
+.icone-certo,
+.icone-x,
+.icone-cachorro,
+.icone-gato,
+.icone-pote,
+.icone-saude {
+display: inline-block;
+width: 24px;
+height: 24px;
+background-size: contain;
+background-repeat: no-repeat;
+background-position: center;
+flex-shrink: 0;
 }
 
 .icone-casa {
-  background-image: url("../assets/img/icons/casa.svg");
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/casa.svg");
 }
 
 .icone-apartamento {
-  background-image: url("../assets/img/icons/apartamento.svg");
-  display: inline-block;
-  width: 25px;
-  height: 25px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/apartamento.svg");
 }
 
 .icone-casacoracao {
-  background-image: url("../assets/img/icons/casacoracao.svg");
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/casacoracao.svg");
 }
 
 .icone-casaestrela {
-  background-image: url("../assets/img/icons/casaestrela.svg");
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/casaestrela.svg");
 }
 
 .icone-certo {
-  background-image: url("../assets/img/icons/certo.svg");
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/certo.svg");
 }
 
 .icone-x {
-  background-image: url("../assets/img/icons/x.svg");
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/x.svg");
 }
 
 .icone-cachorro {
-  background-image: url("../assets/img/icons/cachorro.svg");
-  display: inline-block;
-  width: 25px;
-  height: 25px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/cachorro.svg");
 }
-
 .icone-gato {
-  background-image: url("../assets/img/icons/gato.svg");
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/gato.svg");
 }
 
 .icone-pote {
-  background-image: url("../assets/img/icons/poteracao.svg");
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/poteracao.svg");
 }
 
 .icone-saude {
-  background-image: url("../assets/img/icons/cruz.svg");
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  flex-shrink: 0;
+background-image: url("../assets/img/icons/cruz.svg");
 }
 
-.atualizado{
-  background-color: rgb(255 116 108 / 45%);
-  border: 1px solid #FF746C;
-  border-radius: 20px;
-  padding: 15px 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  margin-top: 15px;
-  margin-bottom: 15px;
+/* Tablets e telas médias (até 1024px) */
+@media (max-width: 1024px) {
+main {
+width: calc(100% - 40px);
+margin: 40px auto;
+padding: 30px 20px;
+border-radius: 30px;
+}
+.btn-editar {
+padding: 10px 45px;
+}
+.sozinho,
+.tiposdepets,
+.tempo,
+.protecao {
+grid-template-columns: repeat(2, 1fr);
+}
 }
 
-.atualizada-apartamento,.atualizada-propria, .atualizada-oito, .atualizada-tres{
-  background-color: #FAD383 !important;
-  font-weight: 800;
+/* Celulares (até 768px) */
+@media (max-width: 768px) {
+main {
+width: calc(100% - 20px);
+margin: 20px auto;
+padding: 20px 15px;
+border-radius: 20px;
+}
+.perfil {
+flex-direction: column;
+align-items: flex-start;
+gap: 15px;
+}
+.perfil .titulo h1 {
+font-size: 2rem;
+}
+.btn-editar {
+width: 100%;
+padding: 12px 20px;
+}
+.perfilclaudia {
+grid-template-columns: auto 1fr;
+grid-template-rows: auto auto auto;
+row-gap: 15px;
+}
+.btn-cadastrar {
+grid-column: 1 / -1;
+grid-row: 3;
+width: 100%;
+justify-self: stretch;
+padding: 12px 20px;
+}
+.infopessoal {
+grid-template-columns: 1fr;
+gap: 15px;
+}
+.contato,
+.endereco {
+padding: 20px;
+}
+.duas-colunas:not(.infopessoal),
+.sozinho,
+.tiposdepets,
+.tempo,
+.protecao {
+grid-template-columns: 1fr;
+gap: 10px;
+}
+main > section:not(.perfil, .atualizado, .infopessoal) {
+padding: 20px 16px;
+}
 }

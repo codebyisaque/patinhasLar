@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
+@import url('https://googleapis.com');
+@import url('https://googleapis.com');
 
 * {
   margin: 0;
@@ -11,64 +11,78 @@ body {
   background-color: #FDECE2;
   color: #464646;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-header,
-footer {
-  width: 100%;
+header {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1280px;
+  z-index: 1000;
+}
+
+#header-placeholder,
+#header-placeholder > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
 }
 
 .dashboard-container {
-  max-width: 1440px;
+  flex: 1;
+  width: 90%;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 60px 0px;
-  padding-inline: 115px;
+  padding: 0 0 60px 0;
   display: grid;
-  grid-template-columns: minmax(0, 60%) minmax(0, 28%);
-  justify-content: space-between;
-  column-gap: 2%;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  column-gap: 28px;
   row-gap: 28px;
+  align-items: stretch;
 }
 
 main {
   display: contents;
 }
 
-.input-file-oculto,
 .selecao input[type="radio"] {
   display: none;
 }
 
-h1,
-h2 {
+.titulos {
   font-family: 'Fredoka', sans-serif;
 }
 
-p,
-label,
-a,
-h3 {
+.p,
+.l,
+.n,
+.h3,
+.texto {
   font-family: 'Nunito', sans-serif;
 }
 
-p {
-  font-size: 0.8rem;
+.p {
+  font-size: 0.85rem;
 }
 
 .perfilclaudia {
   grid-column: 1 / -1;
   background-color: #FFFFFF;
   border-radius: 20px;
-  padding: 23px;
+  padding: 24px 32px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-  margin-top: 120px;
+  margin-top: 150px;
 }
 
 .perfil-info-esquerda {
   display: grid;
-  grid-template-columns: 96px 1fr auto;
+  grid-template-columns: 100px minmax(0, 1fr) auto;
   grid-template-rows: auto auto auto;
-  column-gap: 24px;
+  column-gap: 20px;
   align-items: center;
 }
 
@@ -90,39 +104,13 @@ p {
   background-position: center;
 }
 
-.camera-btn {
-  position: absolute;
-  bottom: -2px;
-  right: -2px;
-  z-index: 99;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background-color: #FF746C;
-  border: 3px solid #ffffff;
-  cursor: pointer;
-}
-
-.camera-btn img {
-  width: 23px;
-  height: 22px;
-}
-
-.camera-btn:hover {
-  background-color: #FF8680;
-  transform: scale(1.05);
-  transition: 0.2s ease;
-}
-
 .perfil-info-esquerda h1 {
   grid-column: 2;
   grid-row: 1;
   font-size: 1.8rem;
   font-weight: 700;
   align-self: end;
+  word-break: break-word;
 }
 
 .perfil-info-esquerda p {
@@ -168,6 +156,7 @@ p {
 }
 
 .editar {
+  font-family: 'Nunito', sans-serif;
   grid-column: 2;
   grid-row: 3;
   font-size: 13px;
@@ -178,10 +167,11 @@ p {
   align-items: center;
   gap: 6px;
   align-self: start;
+  width: fit-content;
 }
 
 .editar:hover {
-  font-weight: 900;
+  color: #e05a52;
 }
 
 .editar:hover .icone-lapis {
@@ -201,27 +191,28 @@ p {
 }
 
 .btn-cadastrar {
+  font-family: 'Nunito', sans-serif;
   grid-column: 3;
   grid-row: 1 / 4;
   background-color: #FAD383;
   color: #464646;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
-  padding: 10px 30px;
+  padding: 12px 28px;
   border-radius: 25px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  white-space: nowrap;
   box-shadow: 0 8px 10px -12px #464646;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-cadastrar:hover {
   background-color: #FDDC98;
-  font-weight: 800;
-  transition: 0.3s ease;
-  letter-spacing: 0.02rem;
+  transform: translateY(-1px);
 }
 
 .meusanimais {
@@ -233,18 +224,14 @@ p {
 }
 
 .meusanimais > h2:first-of-type {
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   margin-bottom: 4px;
-}
-
-.meusanimais p {
-  font-size: 0.8rem;
 }
 
 .opcao {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-top: 24px;
   margin-bottom: 24px;
 }
@@ -254,20 +241,21 @@ p {
   padding: 8px 20px;
   border-radius: 20px;
   border: 1px solid #464646;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .selecao input[type="radio"]:checked + label {
   background-color: #FAD383;
+  border-color: #FAD383;
   font-weight: 800;
 }
 
 .linha-divisoria {
   border: none;
-  border-top: 1px solid rgb(70 70 70 / 50%);
+  border-top: 1px solid rgb(70 70 70 / 30%);
   margin-bottom: 40px;
 }
 
@@ -325,14 +313,17 @@ aside {
 }
 
 .dicas {
+  flex: 1;
   background-color: #FFFFFF;
   border-radius: 20px;
   padding: 28px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   display: grid;
-  grid-template-columns: 28px 1fr;
+  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto;
   column-gap: 12px;
   align-items: start;
+  align-content: start;
 }
 
 .icone-patinha {
@@ -351,7 +342,7 @@ aside {
 
 .dicas h2 {
   grid-column: 1 / -1;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   line-height: 1.3;
   margin-bottom: 20px;
 }
@@ -359,7 +350,7 @@ aside {
 .n {
   grid-column: 1;
   background-color: #FAD383;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 900;
   width: 24px;
   height: 24px;
@@ -392,7 +383,7 @@ aside {
   border-radius: 16px;
   padding: 20px 22px;
   display: grid;
-  grid-template-columns: 24px 1fr;
+  grid-template-columns: 24px minmax(0, 1fr);
   column-gap: 12px;
   align-items: start;
 }
@@ -404,6 +395,7 @@ aside {
   background-image: url("../assets/img/icons/coracao.svg");
   background-repeat: no-repeat;
   background-position: center;
+  background-size: contain;
   width: 24px;
   height: 24px;
   display: inline-block;
@@ -420,4 +412,135 @@ aside {
   grid-column: 2;
   font-size: 0.8rem;
   line-height: 1.4;
+}
+
+/* Responsividade: Tablets e telas médias */
+@media (max-width: 1024px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  aside {
+    grid-column: 1;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .dicas,
+  .perfil-atualizado {
+    flex: 1;
+  }
+}
+
+/* Responsividade: Tablets estreitos */
+@media (max-width: 768px) {
+  .perfilclaudia {
+    padding: 24px;
+  }
+
+  .perfil-info-esquerda {
+    grid-template-columns: 88px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+
+  .fotodeperfil {
+    width: 88px;
+    height: 88px;
+  }
+
+  .btn-cadastrar {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    width: 100%;
+    margin-top: 16px;
+  }
+}
+
+/* Responsividade: Celulares */
+@media (max-width: 580px) {
+  header {
+    top: 16px;
+    width: 92%;
+  }
+
+  .dashboard-container {
+    width: 92%;
+    padding-bottom: 40px;
+    gap: 20px;
+  }
+
+  .perfilclaudia {
+    margin-top: 100px;
+    padding: 24px 20px;
+  }
+
+  .perfil-info-esquerda {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    justify-items: center;
+    text-align: center;
+    row-gap: 6px;
+  }
+
+  .fotodeperfil {
+    grid-column: 1;
+    grid-row: auto;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 8px;
+  }
+
+  .perfil-info-esquerda h1 {
+    grid-column: 1;
+    grid-row: auto;
+    font-size: 1.5rem;
+  }
+
+  .perfil-info-esquerda p {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .editar {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: center;
+    margin-top: 4px;
+  }
+
+  .btn-cadastrar {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px 20px;
+  }
+
+  .meusanimais {
+    padding: 24px 20px 36px;
+  }
+
+  .opcao {
+    gap: 8px;
+  }
+
+  .selecao label {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+
+  .linha-divisoria {
+    margin-bottom: 28px;
+  }
+
+  aside {
+    flex-direction: column;
+  }
+
+  .dicas {
+    padding: 24px 20px;
+  }
 }
