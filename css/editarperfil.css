@@ -57,8 +57,7 @@ span {
   font-size: 0.9rem;
 }
 
-.input-cancelar,
-.input-escondido,
+.input-cancelar,.input-escondido,
 .tipo-moradia input[type="radio"],
 .moradia input[type="radio"],
 .selecao input[type="radio"],
@@ -82,7 +81,7 @@ span {
 }
 
 .area-cancelar,
-button.salvar {
+button.salvar, a.salvar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -93,6 +92,7 @@ button.salvar {
 }
 
 .area-cancelar {
+  color: #464646;
   padding: 10px 24px;
   background-color: #ffffff;
   border: 1px solid #464646;
@@ -106,7 +106,7 @@ button.salvar {
   background-color: #fff5f5;
 }
 
-button.salvar {
+button.salvar, a.salvar{
   padding: 10px 24px;
   background-color: #FF746C;
   color: #ffffff;
@@ -117,7 +117,8 @@ button.salvar {
   box-shadow: 0 8px 10px -12px #464646;
 }
 
-button.salvar:hover {
+button.salvar:hover,
+a.salvar:hover {
   background-color: #FF8680;
   border-color: #FF8680;
   letter-spacing: 0.02rem;

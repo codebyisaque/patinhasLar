@@ -401,7 +401,11 @@ span.icone-patinha.grande {
 
 .btn-enviar {
   font-family: "Fredoka", sans-serif;
-  display: block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: fit-content;
   margin: 35px auto 0 auto;
   background-color: #FAD383;
   color: #464646;

@@ -20,13 +20,12 @@
         <span>Edite suas informações de contato e endereço.</span>
       </div>
       <div class="usuario-botoes">
-        <div class="cancelar">
-          <input type="reset" id="cancelar-topo" class="input-cancelar">
-          <label for="cancelar-topo" class="area-cancelar">Cancelar</label>
-        </div>
-        <div class="salvar">
-          <button type="button" id="btn-salvar-topo" class="salvar">Salvar alterações</button>
-        </div>
+        <form action="../pages/perfildousuario.html">
+          <button type="submit" class="area-cancelar">Cancelar</button>
+        </form>
+        <form action="../pages/perfilatualizado.html" class="salvar">
+          <button type="submit" id="btn-salvar-topo" class="salvar">Salvar alterações</button>
+        </form>
       </div>
     </div>
     <div class="foto">
@@ -46,7 +45,7 @@
         </div>
       </div>
     </div>
-    <form action="#" method="POST">
+    <form action="../pages/perfilatualizado.html" method="POST">
       <section class="container-padrao">
         <h2>Contato</h2>
         <div class="duas-colunas">
@@ -220,12 +219,12 @@
         </div>
       </section>
       <div class="salvar final">
-        <button type="button" id="btn-salvar" class="salvar">Salvar alterações</button>
+        <a href="../pages/perfilatualizado.html" id="btn-salvar" class="salvar">Salvar alterações</a>
       </div>
     </form>
   </main>
   <footer id="footer-placeholder"></footer>
-  <script src="../js/script.js"></script>
+  <script type="module" src="../js/script.js"></script>
 </body>
 
 </html>

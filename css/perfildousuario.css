@@ -81,7 +81,6 @@ label {
 }
 
 .atualizado {
-  display: none;
   background-color: rgba(255, 116, 108, 0.25);
   border: 1.5px solid #FF746C;
   border-radius: 16px;
@@ -326,6 +325,49 @@ font-size: 0.9rem;
 font-weight: 700;
 }
 
+[data-valor="casa"]{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+[data-valor="alugada"]{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+[data-valor="alugada"]{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+[data-valor="sim"]{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+[data-valor="oito"]{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+[data-valor="semanimais"]{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+[data-pet="caes"], 
+[data-pet="gatos"], 
+[data-pet="filhotes"], 
+[data-pet="medicacao"]{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+[data-valor="tres"]{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
 /* Destaque aplicado pelo JS nos itens ativos */
 .selecionado {
 background-color: #FAD383 !important;
@@ -350,42 +392,33 @@ background-repeat: no-repeat;
 background-position: center;
 flex-shrink: 0;
 }
-
 .icone-casa {
 background-image: url("../assets/img/icons/casa.svg");
 }
-
 .icone-apartamento {
 background-image: url("../assets/img/icons/apartamento.svg");
 }
-
 .icone-casacoracao {
 background-image: url("../assets/img/icons/casacoracao.svg");
 }
-
 .icone-casaestrela {
 background-image: url("../assets/img/icons/casaestrela.svg");
 }
-
 .icone-certo {
 background-image: url("../assets/img/icons/certo.svg");
 }
-
 .icone-x {
 background-image: url("../assets/img/icons/x.svg");
 }
-
 .icone-cachorro {
 background-image: url("../assets/img/icons/cachorro.svg");
 }
 .icone-gato {
 background-image: url("../assets/img/icons/gato.svg");
 }
-
 .icone-pote {
 background-image: url("../assets/img/icons/poteracao.svg");
 }
-
 .icone-saude {
 background-image: url("../assets/img/icons/cruz.svg");
 }
@@ -457,7 +490,43 @@ padding: 20px;
 grid-template-columns: 1fr;
 gap: 10px;
 }
+
 main > section:not(.perfil, .atualizado, .infopessoal) {
 padding: 20px 16px;
 }
+}
+
+.atualizada-apartamento{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+.atualizada-propria{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+.sim{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+.atualizada-oito{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+.semanimais{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+.caes, .gatos, .filhotes{
+  background-color: #FAD383 !important;
+  font-weight: 800;
+}
+
+.atualizada-tres{
+  background-color: #FAD383 !important;
+  font-weight: 800;
 }
