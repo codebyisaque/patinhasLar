@@ -3,6 +3,11 @@
 
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="../assets/img/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/icons/favicon.svg" />
+  <link rel="shortcut icon" href="../assets/img/icons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="../assets/img/icons/site.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../css/cadastroanimal.css">
   <title>Cadastro do Animal</title>
@@ -219,14 +224,16 @@
         <div class="pet-sobre">
           <h2>Sobre</h2>
           <label for="sobre">
-            <p>Nos conte sobre onde você encontrou o animal, em que situação estava e como está sendo sua convivência com ele de forma mais detalhada. Nos ajude a encontrar o melhor lar possível para o nosso amigo!</p>
+            <p>Nos conte sobre onde você encontrou o animal, em que situação estava e como está sendo sua convivência
+              com ele de forma mais detalhada. Nos ajude a encontrar o melhor lar possível para o nosso amigo!</p>
           </label>
           <textarea id="sobre" rows="4" placeholder="Escreva aqui os detalhes..."></textarea>
         </div>
         <div class="pet-descricao">
           <h2>Descrição</h2>
           <label for="descricao">
-            <p>Informe uma breve descrição sobre seu “patinha”, as pessoas ao navegar pelo site vão visualizar o que for descrito</p>
+            <p>Informe uma breve descrição sobre seu “patinha”, as pessoas ao navegar pelo site vão visualizar o que for
+              descrito</p>
           </label>
           <textarea id="descricao" rows="4" placeholder="Escreva aqui como seu pet é..."></textarea>
         </div>
@@ -236,13 +243,15 @@
         <div class="opcao-finalidade">
           <input type="radio" id="lartemporario" name="finalidade" value="lartemporario">
           <label for="lartemporario">Lar temporário</label>
-          <span>(em busca de um lar temporário para tirar o animal da rua ou reduzir a superlotação de forma urgente)</span>
+          <span>(em busca de um lar temporário para tirar o animal da rua ou reduzir a superlotação de forma
+            urgente)</span>
         </div>
 
         <div class="opcao-finalidade">
           <input type="radio" id="adocao" name="finalidade" value="adocao">
           <label for="adocao">Para Adoção</label>
-          <span>(o animal está recebendo os devidos cuidados e você tem as condições de ficar com ele até aparecer um interessado)</span>
+          <span>(o animal está recebendo os devidos cuidados e você tem as condições de ficar com ele até aparecer um
+            interessado)</span>
         </div>
 
         <div class="opcao-finalidade">
@@ -256,5 +265,17 @@
   </main>
   <footer id="footer-placeholder"></footer>
   <script type="module" src="../js/script.js"></script>
+<!-- Widget VLibras -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
 </body>
+
 </html>

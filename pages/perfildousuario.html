@@ -3,6 +3,11 @@
 
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="../assets/img/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/icons/favicon.svg" />
+  <link rel="shortcut icon" href="../assets/img/icons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="../assets/img/icons/site.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../css/perfildousuario.css">
   <title>Perfil do usuário</title>
@@ -14,7 +19,7 @@
     <section class="perfil">
       <div class="titulo">
         <h1>Perfil do usuário</h1>
-        <p>Visualização do cadastro e compromissos do lar temporário</p>
+        <p>Visualização do cadastro e compromissos.</p>
       </div>
       <a class="btn-editar" href="../pages/editarperfil.html">Editar perfil</a>
     </section>
@@ -26,7 +31,8 @@
       <h3 id="view-localizacao"><span class="icone-local"></span>São Paulo, SP</h3>
       <a href="../pages/cadastrodoanimal.html" class="btn-cadastrar"> <span class="mais"></span>Cadastrar um animal</a>
     </section>
-    <section class="duas-colunas infopessoal"><!--Quando fazer o css, editar todos os section para ficar com o fundo branco menos o info pessoal pq é separado, colocar nas divs-->
+    <section class="duas-colunas infopessoal">
+      <!--Quando fazer o css, editar todos os section para ficar com o fundo branco menos o info pessoal pq é separado, colocar nas divs-->
       <div class="contato">
         <h2>Contato</h2>
         <h3>WhatsApp/Telefone:</h3>
@@ -108,10 +114,17 @@
       </div>
       <h3>Possui outros animais?</h3>
       <div class="duas-colunas outrosanimais">
+<<<<<<< HEAD
         <div data-grupo="outros-animais" data-valor="temanimais">
           <p><span class="icone-certo"></span>Sim</p>
         </div>
         <div data-grupo="outros-animais" data-valor="semanimais">
+=======
+        <div data-grupo="outros-animais" data-valor="sim">
+          <p><span class="icone-certo"></span>Sim</p>
+        </div>
+        <div data-grupo="outros-animais" data-valor="nao">
+>>>>>>> 88971b019f711003c7dfd724c1f9f59c7c5bf451
           <p><span class="icone-x"></span>Não</p>
         </div>
       </div>
@@ -151,13 +164,29 @@
         </div>
       </div>
       <div class="termo">
+<<<<<<< HEAD
         <input type="checkbox" id="termos" checked>
         <label for="termos">Li e aceito os Termos de Compromisso e Responsabilidade para Lar Temporário</label>
+=======
+        <input type="checkbox" id="termos">
+        <label for="termos">Li e aceito os Termos de Compromisso e Responsabilidade.</label>
+>>>>>>> 88971b019f711003c7dfd724c1f9f59c7c5bf451
       </div>
     </section>
   </main>
   <footer id="footer-placeholder"></footer>
   <script src="../js/script.js"></script>
+<!-- Widget VLibras -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
 </body>
 
 </html>

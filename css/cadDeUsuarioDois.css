@@ -4,14 +4,14 @@
 * {
   margin: 0;
   padding: 0;
-  box-sizing: 0;
+  box-sizing: border-box;
   text-decoration: none;
 }
 body {
   background-color: #fff0e8;
-  max-height: 1440px;
   margin: 0 auto;
 }
+
 header {
   position: fixed;
   top: 0;
@@ -20,11 +20,33 @@ header {
   z-index: 100;
 }
 input {
-  border: 1px solid gray;
+  border: 1px solid #464646;
   border-radius: 10px;
   font-size: 16px;
   height: 20px;
   padding: 5px;
+}
+.conteiner h1,
+.conteiner h2,
+.conteiner h3{
+  font-family: 'Fredoka', 'nunito', sans-serif;
+  font-weight: 700;
+  color: #464646;
+}
+
+.conteiner p,
+.conteiner a,
+.conteiner input,
+.conteiner span {
+  font-family: 'Nunito', sans-serif;
+  font-weight: normal;
+  color: #464646;
+}
+
+.conteiner h5{
+  font-family: 'nunito', 'fredoka', Arial, Helvetica, sans-serif;
+  color: #464646;
+  font-weight: bold;
 }
 
 /* Só caso precisar*/
@@ -37,17 +59,49 @@ input {
   display: flex;
   flex-direction: column;
 }
-
 /* caso precisar*/
+
 .conteiner {
   border-radius: 24px;
-  max-width: 1000px;
+  width: calc(100% - 80px);
+  max-width: 1080px;
   background-color: white;
   margin: 0 auto;
-  margin-top: 140px;
+  margin-top: 150px;
   margin-bottom: 80px;
-  padding: 32px 40px;
-  gap: 20px;
+  padding: 28px 40px 32px;
+  gap: 12px;
+}
+
+.titulo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.titulo img {
+  grid-row: 1 / span 2;   
+  width: 28px;
+  height: 28px;
+  align-self: center;
+}
+
+.titulo h1 {
+  grid-column: 2;
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #3a3a3a;
+}
+
+.titulo p {
+  grid-column: 2;
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: #6b6b6b;
 }
 .radio{
   font-family: 'Nunito', sans-serif;
@@ -56,10 +110,9 @@ input {
 
 .moradia-seguran {
   background-color: #fff0e8;
-  border: #fff0e8 solid 5px;
   border-radius: 20px;
-  margin: 20px;
-  padding: 2px;
+  margin: 0;
+  padding: 20px;
 }
 .text {
   margin-top: 10px;
@@ -100,7 +153,7 @@ h5 {
   align-items: center;
   gap: 8px;
   padding: 12px 16px;
-  border: 2px solid #222;
+  border: 1px solid #464646;
   border-radius: 12px;
   background: #fff;
   font-size: 14px;
@@ -126,7 +179,7 @@ h5 {
   width: 18px;
   height: 18px;
   box-sizing: border-box;
-  border: 2px solid #222;
+  border: 1px solid #464646;
   border-radius: 4px;
   background: #fff;
 }
@@ -140,11 +193,10 @@ h5 {
 }
 
 .acolhimento {
-flex: 1;
   background-color: #fff0e8;
-  border: #fff0e8 solid 8px;
+  border: 0;
   border-radius: 20px;
-  margin: 20px;
+  margin: 24px 0 0;
   padding: 20px;
 }
 
@@ -229,10 +281,9 @@ flex: 1;
   width: 100%;
   box-sizing: border-box; 
   padding: 16px 20px;
-  border: 1px solid #222;
+  border: 1px solid #464646;
   border-radius: 10px;
   font-size: 0.9rem;
-  font-family: inherit;
   background: white;
 }
 .tipo-de-pet .grid-tres,
@@ -266,7 +317,7 @@ flex: 1;
   box-sizing: border-box;
   padding: 12px 16px;
   min-height: 48px;
-  border: 1.5px solid #3a3a3a;
+  border: 1px solid #464646;
   border-radius: 14px;
   background: #fff;
   cursor: pointer;
@@ -307,4 +358,312 @@ flex: 1;
 
 .tempo-lar h3 {
   margin: 24px 0 12px;
+}
+
+.finalizar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+
+.termos {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  align-self: flex-start;
+  cursor: pointer;
+  color: #4a4a4a;
+}
+
+.termos input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.termos__caixa {
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 2px solid #3a3a3a;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.termos input:checked + .termos__caixa::after {
+  content: "✓";
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.termos input:focus-visible + .termos__caixa {
+  outline: 2px solid #ff756d;
+  outline-offset: 2px;
+}
+
+.termos a,
+.ja-tem-conta a {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.btn-criar {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  border: none;
+  border-radius: 20px;
+  background: #ff756d;
+  color: #3a3a3a;
+  font-family: 'nunito', 'fredoka', Arial, Helvetica, sans-serif;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.btn-criar:hover {
+  filter: brightness(0.95);
+}
+
+.btn-criar:active {
+  transform: translateY(1px);
+}
+
+.ja-tem-conta,
+.aviso-google {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6b6b6b;
+}
+
+.divisor {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-top: 1px solid #e5e5e5;
+}
+
+.moradia-seguran h2,
+.acolhimento h2 {
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.moradia-seguran h5,
+.resident h3,
+.pet-sozinho h3,
+.outos h3,
+.tipo-de-pet h3,
+.tempo-lar h3 {
+  font-size: 15px;
+}
+
+.resident h3,
+.pet-sozinho h3,
+.outos h3,
+.tipo-de-pet h3 {
+  margin-bottom: 8px;
+}
+
+.securyte h3 {
+  margin: 14px 0 8px;
+  font-size: 15px;
+}
+
+.text p {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.tipo-de-pet p {
+  margin: -4px 0 10px;
+  font-size: 12px;
+  color: #777;
+}
+
+.resident,
+.pet-sozinho,
+.outos,
+.tipo-de-pet,
+.tempo-lar {
+  margin-top: 14px;
+}
+
+.resident {
+  margin-top: 0;
+}
+
+.opcoes-horas .card,
+.resident .card,
+.outos .card {
+  min-height: 48px;
+}
+
+.outos .input-texto {
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.outos .input-texto h3 {
+  margin: 0;
+}
+
+.outos .input-texto input {
+  height: 48px;
+}
+
+.finalizar {
+  gap: 14px;
+  padding-top: 16px;
+  padding-bottom: 4px;
+}
+
+.termos {
+  margin: 0 auto 2px;
+  align-self: center;
+  font-size: 13px;
+}
+
+.btn-criar {
+  max-width: 360px;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  font-size: 14px;
+}
+
+.ja-tem-conta,
+.aviso-google {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.divisor {
+  margin-top: 2px;
+}
+
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 180px;
+  min-height: 38px;
+  border: 1.5px solid #3a3a3a;
+  border-radius: 8px;
+  background: #fff;
+  color: #464646;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.google-g {
+  color: #4285f4 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .conteiner {
+    width: calc(100% - 32px);
+    margin-top: 100px;
+    margin-bottom: 40px;
+    padding: 22px 18px;
+  }
+
+  .linha-cadois {
+    gap: 12px;
+  }
+
+  .opcoes-horas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tipo-de-pet .grid-tres,
+  .tempo-lar .grid-tres {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .conteiner {
+    width: calc(100% - 20px);
+    margin-top: 88px;
+    padding: 18px 12px;
+  }
+
+  .titulo h1 {
+    font-size: 18px;
+  }
+
+  .titulo p {
+    font-size: 12px;
+  }
+
+  .linha-cadois,
+  .resident .opcoes,
+  .outos .linha .opcoes,
+  .tipo-de-pet .grid-tres,
+  .tempo-lar .grid-tres {
+    grid-template-columns: 1fr;
+  }
+
+  .resident .opcoes,
+  .outos .linha .opcoes {
+    display: grid;
+  }
+
+  .linha-cadois {
+    display: grid;
+  }
+
+  .opcoes-horas {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .conteiner {
+    width: calc(100% - 16px);
+    margin-top: 84px;
+    padding: 16px 12px;
+  }
+
+  .moradia-seguran,
+  .acolhimento {
+    padding: 16px 12px;
+  }
+
+  .titulo {
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .opcoes-horas,
+  .resident .opcoes,
+  .outos .linha .opcoes,
+  .tipo-de-pet .grid-tres,
+  .tempo-lar .grid-tres {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .btn-criar {
+    padding: 12px 16px;
+  }
 }

@@ -3,6 +3,11 @@
 
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="../assets/img/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/icons/favicon.svg" />
+  <link rel="shortcut icon" href="../assets/img/icons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="../assets/img/icons/site.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../css/dashboard.css">
   <title>Dashboard</title>
@@ -23,7 +28,8 @@
           <h1 class="titulos">Claudia Santos</h1>
           <p class="p"><span class="icone-local"></span>São Paulo, SP</p>
           <a href="../pages/editarperfil.html" class="editar"><span class="icone-lapis"></span>Editar dados</a>
-          <a href="../pages/cadastrodoanimal.html" class="btn-cadastrar"><span class="mais"></span>Cadastrar um animal</a>
+          <a href="../pages/cadastrodoanimal.html" class="btn-cadastrar"><span class="mais"></span>Cadastrar um
+            animal</a>
         </div>
       </section>
 
@@ -54,7 +60,8 @@
           <span class="icone-gato"></span>
         </div>
         <h2 class="titulos">Uma nova história começa aqui</h2>
-        <p class="p">Você ainda não cadastrou nenhum animal. Apresente seu primeiro resgatado e ajude a encontrar um lar cheio de carinho.</p>
+        <p class="p">Você ainda não cadastrou nenhum animal. Apresente seu primeiro resgatado e ajude a encontrar um lar
+          cheio de carinho.</p>
       </section>
     </main>
 
@@ -80,6 +87,17 @@
 
   <footer id="footer-placeholder"></footer>
   <script type="module" src="../js/script.js"></script>
+<!-- Widget VLibras -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
 </body>
 
 </html>

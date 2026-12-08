@@ -10,6 +10,11 @@
   color: #464646;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
 body {
   display: flex;
   justify-content: center;
@@ -312,6 +317,18 @@ button:hover,
   background-color: #e8bc68;
 }
 
+@media (max-width: 1024px) {
+  body {
+    padding: 24px;
+  }
+
+  .container,
+  .container-sucesso {
+    width: 100%;
+    max-width: 680px;
+  }
+}
+
 @media (max-width: 768px) {
   body {
     padding: 16px;
@@ -373,6 +390,11 @@ button:hover,
   .container-sucesso h1,
   .titulo {
     font-size: 1.65rem;
+  }
+
+  .lembrar-senha {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .container-sucesso h2 {

@@ -11,6 +11,11 @@
     box-sizing: border-box;
 }
 
+img,
+svg {
+    max-width: 100%;
+}
+
 html,
 body {
     height: auto;
@@ -51,7 +56,7 @@ body {
 
 .caixa2 {
     background-color: #ff746c;
-    width: 100 px;
+    width: min(90%, 550px);
     padding: 15px;
     border-radius: 50px;
     text-align: center;
@@ -213,34 +218,6 @@ max-width: 1100px;
     flex-shrink: 0;
 }
 
-@media (max-width: 650px) {
-
-    .linha-contato {
-        display: grid;
-        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .linha-contato .rosa {
-        width: 100% !important;
-        min-width: 0;
-        min-height: 180px !important;
-        padding: 15px !important;
-    }
-
-    .linha-contato .circulo {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
-    }
-}
-
-
 .linha-contato:nth-of-type(3) {
     transform: translateX(60px);
 }
@@ -264,7 +241,24 @@ max-width: 1100px;
     background-color: #e8bc68;
 }
 
-/* TABLETS */
+@media (max-width: 1024px) {
+    .linha-contato:nth-of-type(3),
+    .linha-contato:nth-of-type(4) {
+        transform: none;
+    }
+
+    .linha-contato {
+        grid-template-columns: minmax(0, 350px) minmax(0, 190px);
+        gap: 20px;
+    }
+
+    .linha-contato .rosa {
+        width: 100% !important;
+        max-width: 100%;
+        margin-bottom: 24px;
+    }
+}
+
 @media (max-width: 768px) {
 
     .texto {
@@ -272,73 +266,64 @@ max-width: 1100px;
     }
 
     .caixa,
+    .caixa2,
     .caixa3 {
-        width: 100%;
-        max-width: 550px;
+        width: min(100%, 550px);
+        max-width: 100%;
     }
 
     .linha-contato {
-        grid-template-columns: minmax(0, 350px) 170px;
-        gap: 20px;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        gap: 12px;
     }
 
-    .rosa {
+    .linha-contato .rosa {
         width: 100% !important;
+        min-width: 0;
+        min-height: 180px !important;
+        padding: 15px !important;
+        margin-bottom: 0;
     }
 
-    .circulo {
-        width: 160px;
-        height: 160px;
+    .linha-contato .circulo {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .linha-contato:nth-of-type(3),
+    .linha-contato:nth-of-type(4) {
+        transform: none;
     }
 }
 
-
-
-
-
-
-/* RESPONSIVIDADE PARA CELULARES */
-
-@media (max-width: 650px) {
-
+@media (max-width: 480px) {
     .quadrados-rosa {
-        padding: 20px 15px;
+        padding: 20px 12px;
     }
-
-    /* CAIXAS DE CONTATO */
 
     .quadrados-rosa .linha-contato {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
-        align-items: center;
-        justify-content: center;
-        gap: 10px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        transform: none !important;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
     }
 
-  .textinho {
-    width: 70%;
-    max-width: none;
-    padding: 0;
-    margin: 0 auto;
-    box-sizing: border-box;
-}
     .quadrados-rosa .linha-contato > .rosa {
         width: 100% !important;
         max-width: 100% !important;
         min-width: 0 !important;
         min-height: 0 !important;
         padding: 10px !important;
-        box-sizing: border-box !important;
     }
 
     .quadrados-rosa .linha-contato > .circulo {
-        width: 100% !important;
-        height: auto !important;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
+        width: min(100%, 220px) !important;
+        justify-self: center;
+    }
+
+    .textinho {
+        width: calc(100% - 32px);
     }
 
     .quadrados-rosa .branco {
@@ -360,24 +345,16 @@ max-width: 1100px;
     }
 
 
-    /* FAIXAS ROSAS DOS TÍTULOS */
-
     .caixa,
+    .caixa2,
     .caixa3 {
-        width: 70%;
+        width: calc(100% - 32px);
         max-width: 400px;
-         padding: px;
-        
-        box-sizing: border-box;
     }
 
-
-    /* BOTÃO */
-
     .botao {
-        width:110px;
+        width: 110px;
         padding: 5px 12px;
         font-size: 0.85rem;
     }
-
 }

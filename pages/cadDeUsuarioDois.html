@@ -1,346 +1,326 @@
 <!doctype html>
 <html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../css/cadDeUsuarioDois.css" />
-    <title>Patinhas lar</title>
-  </head>
-  <body>
-    <header id="header-placeholder"></header>
 
-    <main class="conteiner">
-      <img src="" alt="" />
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="../assets/img/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/icons/favicon.svg" />
+  <link rel="shortcut icon" href="../assets/img/icons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="../assets/img/icons/site.webmanifest" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/cadDeUsuarioDois.css" />
+  <title>Patinhas lar</title>
+</head>
+
+<body>
+  <header id="header-placeholder"></header>
+
+  <main class="conteiner">
+    <div class="titulo">
+      <img src="../assets/img/icons/casacoracao.svg" alt="" />
       <h1>Para oferecer lar temporario</h1>
-      <p>Conte um pouco sobre o espaço e os cuidados que você pode oferecer</p>
-      <form action="">
-        <section class="moradia-seguran">
-          <h2>Moradia e segurança</h2>
-          <div class="linha-cadois">
-            <div class="moradia">
-              <h5>Tipo de moradia</h5>
+      <p>
+        Conte um pouco sobre o espaço e os cuidados que você pode oferecer
+      </p>
+    </div>
+    <form action="">
+      <section class="moradia-seguran">
+        <h2>Moradia e segurança</h2>
+        <div class="linha-cadois">
+          <div class="moradia">
+            <h5>Tipo de moradia</h5>
 
-              <div class="opcoes">
-                <label class="opcao">
-                  <input
-                    class="radio"
-                    type="radio"
-                    name="tipo-moradia"
-                    value="casa"
-                    checked
-                  />
-                  <span class="card">
-                    <img src="../assets/img/icons/casa.svg" alt="" />
-                    Casa
-                    <span class="check">✓</span>
-                  </span>
-                </label>
-
-                <label class="opcao">
-                  <input
-                    class="radio"
-                    type="radio"
-                    name="tipo-moradia"
-                    value="apartamento"
-                    checked
-                  />
-                  <span class="card">
-                    <img src="../assets/img/icons/Apartamento.svg" alt="" />
-                    Apartamento
-                    <span class="check">✓</span>
-                  </span>
-                </label>
-              </div>
-            </div>
-
-            <div class="moradia-situacao">
-              <h5>Sua moradia é</h5>
-              <div class="opcoes">
-                <label class="opcao">
-                  <input
-                    class="radio"
-                    type="radio"
-                    name="situacao-moradia"
-                    value="propia"
-                    checked
-                  />
-                  <span class="card">
-                    <img src="../assets/img/icons/casacoracao.svg" alt="" />
-                    Própia
-                    <span class="check">✓</span>
-                  </span>
-                </label>
-
-                <label class="opcao">
-                  <input
-                    class="radio"
-                    type="radio"
-                    name="situacao-moradia"
-                    value="alugada"
-                    checked
-                  />
-                  <span class="card">
-                    <img src="../assets/img/icons/casaestrela.svg" alt="" />
-                    Alugada
-                    <span class="check">✓</span>
-                  </span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="text">
-            <p>
-              Entraremos em contato para garantir que o proprietário autoriza
-              animais.
-            </p>
-          </div>
-
-          <div class="securyte">
-            <h2>Possui proteção contra fugas?</h2>
             <div class="opcoes">
               <label class="opcao">
-                <input type="checkbox" name="protecao" value="muros" />
+                <input class="radio" type="radio" name="tipo-moradia" value="casa" checked />
                 <span class="card">
-                  <span class="caixa"></span>
-                  <span class="texto">Muros altos / Portão fechado</span>
+                  <img src="../assets/img/icons/casa.svg" alt="Icone de uma casa" />
+                  Casa
+                  <span class="check">✓</span>
                 </span>
               </label>
 
               <label class="opcao">
-                <input type="checkbox" name="protecao" value="telas" />
+                <input class="radio" type="radio" name="tipo-moradia" value="apartamento" />
                 <span class="card">
-                  <span class="caixa"></span>
-                  <span class="texto"
-                    >Telas de proteção nas janelas/sacadas (para gatos)</span
-                  >
+                  <img src="../assets/img/icons/apartamento.svg" alt="Icone de um Apartamento" />
+                  Apartamento
+                  <span class="check">✓</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="moradia-situacao">
+            <h5>Sua moradia é</h5>
+            <div class="opcoes">
+              <label class="opcao">
+                <input class="radio" type="radio" name="situacao-moradia" value="propia" checked />
+                <span class="card">
+                  <img src="../assets/img/icons/casacoracao.svg" alt="" />
+                  Própia
+                  <span class="check">✓</span>
                 </span>
               </label>
 
               <label class="opcao">
-                <input type="checkbox" name="protecao" value="quintal" />
+                <input class="radio" type="radio" name="situacao-moradia" value="alugada" />
                 <span class="card">
-                  <span class="caixa"></span>
-                  <span class="texto">Quintal grande e privado</span>
+                  <img src="../assets/img/icons/casaestrela.svg" alt="" />
+                  Alugada
+                  <span class="check">✓</span>
                 </span>
               </label>
             </div>
           </div>
-        </section>
+        </div>
 
-        <section class="acolhimento">
-          <h2>Acolhimento</h2>
-          <div class="resident">
-            <h3>Todos os residentes estão de acordo com o lar temporário ?</h3>
-            <div class="linha-cadois">
-              <div class="opcoes">
-                <label class="opcao">
-                  <input class="radio" type="radio" name="sim" value="sim" />
-                  <span class="card"
-                    >Sim
-                    <span class="check">✓</span>
-                  </span>
-                </label>
+        <div class="text">
+          <p>
+            Entraremos em contato para garantir que o proprietário autoriza
+            animais.
+          </p>
+        </div>
 
-                <label class="opcao">
-                  <input class="radio" type="radio" name="nao" value="nao" />
-                  <span class="card"
-                    >Não
-                    <span class="check">✓</span>
-                  </span>
-                </label>
-              </div>
-            </div>
-          </div>
+        <div class="securyte">
+          <h3>Possui proteção contra fugas?</h3>
+          <div class="opcoes">
+            <label class="opcao">
+              <input type="checkbox" name="protecao" value="muros" />
+              <span class="card">
+                <span class="caixa"></span>
+                <span class="texto">Muros altos / Portão fechado</span>
+              </span>
+            </label>
 
-          <div class="pet-sozinho">
-            <h3>Quantas horas o pet ficará sozinho ?</h3>
-            <div class="linha-cadois">
-              <div class="opcoes-horas">
-                <label class="opcao">
-                  <input
-                    class="radio"
-                    type="radio"
-                    name="horas"
-                    value="igual-quatro-horas"
-                  />
-                  <span class="card"
-                    >Até 4 horas
-                    <span class="check">✓</span>
-                  </span>
-                </label>
+            <label class="opcao">
+              <input type="checkbox" name="protecao" value="telas" />
+              <span class="card">
+                <span class="caixa"></span>
+                <span class="texto">Telas de proteção nas janelas/sacadas (para gatos)</span>
+              </span>
+            </label>
 
-                <label class="opcao">
-                  <input
-                    class="radio"
-                    type="radio"
-                    name="horas"
-                    value="entre-quatro-oito-horas"
-                  />
-                  <span class="card"
-                    >4 à 8 horas
-                    <span class="check">✓</span>
-                  </span>
-                </label>
-
-                <label class="opcao">
-                  <input
-                    class="radio"
-                    type="radio"
-                    name="horas"
-                    value="mais-de-oito-horas"
-                  />
-                  <span class="card"
-                    >Mais de 8 horas
-                    <span class="check">✓</span>
-                  </span>
-                </label>
-
-                <label class="opcao">
-                  <input
-                    class="radio"
-                    type="radio"
-                    name="horas"
-                    value="sempre-tem-alguem"
-                  />
-                  <span class="card"
-                    >Sempre há alguem em casa
-                    <span class="check">✓</span>
-                  </span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="outos">
-            <h2>Você possui outros animais</h2>
-            <div class="linha">
-              <div class="opcoes">
-                <label class="opcao">
-                  <input class="radio" type="radio" name="outro" value="sim" />
-                  <span class="card"
-                    >Sim
-                    <span class="check">✓</span>
-                  </span>
-                </label>
-
-                <label class="opcao">
-                  <input class="radio" type="radio" name="outro" value="nao" />
-                  <span class="card"
-                    >Não
-                    <span class="check">✓</span>
-                  </span>
-                </label>
-              </div>
-            </div>
-
-            <label class="input-texto"
-              ><h3>Quais são? São cadastrados e vacinados?</h3>
-              <input
-                type="text"
-                name="outrospets"
-                placeholder="Tenho uma gata adulta, com as vacinas em dia."
-              />
+            <label class="opcao">
+              <input type="checkbox" name="protecao" value="quintal" />
+              <span class="card">
+                <span class="caixa"></span>
+                <span class="texto">Quintal grande e privado</span>
+              </span>
             </label>
           </div>
+        </div>
+      </section>
 
-          <div class="tipo-de-pet">
-            <h2>Que tipo de pet você quer adotar?</h2>
-            <p>Você pode selecionar mais de uma opção</p>
-
-            <div class="grid-tres">
+      <section class="acolhimento">
+        <h2>Acolhimento</h2>
+        <div class="resident">
+          <h3>Todos os residentes estão de acordo com o lar temporário ?</h3>
+          <div class="linha-cadois">
+            <div class="opcoes">
               <label class="opcao">
-                <input type="checkbox" name="tipo-pet" value="caes" />
-                <span class="card">
-                  <img src="../assets/img/icons/Cães.svg" alt="" />
-                  <span class="texto">Cães</span>
+                <input class="radio" type="radio" name="residentes" value="sim" />
+                <span class="card">Sim
                   <span class="check">✓</span>
                 </span>
               </label>
 
               <label class="opcao">
-                <input type="checkbox" name="tipo-pet" value="gatos" />
-                <span class="card">
-                  <img src="../assets/img/icons/gato.svg" alt="" />
-                  <span class="texto">Gatos</span>
+                <input class="radio" type="radio" name="residentes" value="nao" />
+                <span class="card">Não
+                  <span class="check">✓</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="pet-sozinho">
+          <h3>Quantas horas o pet ficará sozinho ?</h3>
+          <div class="linha-cadois">
+            <div class="opcoes-horas">
+              <label class="opcao">
+                <input class="radio" type="radio" name="horas" value="igual-quatro-horas" />
+                <span class="card">Até 4 horas
                   <span class="check">✓</span>
                 </span>
               </label>
 
               <label class="opcao">
-                <input type="checkbox" name="tipo-pet" value="filhotes" />
-                <span class="card">
-                  <img src="../assets/img/icons/Filhotes.svg" alt="" />
-                  <span class="texto">Filhotes</span>
+                <input class="radio" type="radio" name="horas" value="entre-quatro-oito-horas" />
+                <span class="card">4 à 8 horas
                   <span class="check">✓</span>
                 </span>
               </label>
 
               <label class="opcao">
-                <input type="checkbox" name="tipo-pet" value="idosos" />
-                <span class="card">
-                  <img src="../assets/img/icons/cruz.svg" alt="" />
-                  <span class="texto">Idosos</span>
+                <input class="radio" type="radio" name="horas" value="mais-de-oito-horas" />
+                <span class="card">Mais de 8 horas
                   <span class="check">✓</span>
                 </span>
               </label>
 
               <label class="opcao">
-                <input type="checkbox" name="tipo-pet" value="deficientes" />
-                <span class="card">
-                  <img src="../assets/img/icons/cruz.svg" alt="" />
-                  <span class="texto">Deficientes</span>
+                <input class="radio" type="radio" name="horas" value="sempre-tem-alguem" />
+                <span class="card">Sempre há alguem em casa
+                  <span class="check">✓</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="outos">
+          <h3>Você possui outros animais</h3>
+          <div class="linha">
+            <div class="opcoes">
+              <label class="opcao">
+                <input class="radio" type="radio" name="outros-animais" value="sim" />
+                <span class="card">Sim
                   <span class="check">✓</span>
                 </span>
               </label>
 
               <label class="opcao">
-                <input type="checkbox" name="tipo-pet" value="medicacao" />
-                <span class="card">
-                  <img src="../assets/img/icons/cruz.svg" alt="" />
-                  <span class="texto">Uso de medicação contínua</span>
+                <input class="radio" type="radio" name="outros-animais" value="nao" />
+                <span class="card">Não
                   <span class="check">✓</span>
                 </span>
               </label>
             </div>
           </div>
 
-          <div class="tempo-lar">
-            <h3>Tempo estimado de lar temporário</h3>
+          <label class="input-texto">
+            <h3>Quais são? São cadastrados e vacinados?</h3>
+            <input type="text" name="outrospets" placeholder="Tenho uma gata adulta, com as vacinas em dia." />
+          </label>
+        </div>
 
-            <div class="grid-tres">
-              <label class="opcao">
-                <input type="radio" name="tempo-lar" value="1-3-meses" />
-                <span class="card">
-                  <span class="texto">1 a 3 meses</span>
-                  <span class="check">✓</span>
-                </span>
-              </label>
+        <div class="tipo-de-pet">
+          <h3>Que tipo de pet você quer adotar?</h3>
+          <p>Você pode selecionar mais de uma opção</p>
 
-              <label class="opcao">
-                <input type="radio" name="tempo-lar" value="3-6-meses" />
-                <span class="card">
-                  <span class="texto">3 a 6 meses</span>
-                  <span class="check">✓</span>
-                </span>
-              </label>
+          <div class="grid-tres">
+            <label class="opcao">
+              <input type="checkbox" name="tipo-pet" value="caes" />
+              <span class="card">
+                <img src="../assets/img/icons/Cães.svg" alt="" />
+                <span class="texto">Cães</span>
+                <span class="check">✓</span>
+              </span>
+            </label>
 
-              <label class="opcao">
-                <input type="radio" name="tempo-lar" value="ate-achar-lar" />
-                <span class="card">
-                  <span class="texto">Até achar um lar</span>
-                  <span class="check">✓</span>
-                </span>
-              </label>
-            </div>
+            <label class="opcao">
+              <input type="checkbox" name="tipo-pet" value="gatos" />
+              <span class="card">
+                <img src="../assets/img/icons/gato.svg" alt="" />
+                <span class="texto">Gatos</span>
+                <span class="check">✓</span>
+              </span>
+            </label>
+
+            <label class="opcao">
+              <input type="checkbox" name="tipo-pet" value="filhotes" />
+              <span class="card">
+                <img src="../assets/img/icons/Filhotes.svg" alt="" />
+                <span class="texto">Filhotes</span>
+                <span class="check">✓</span>
+              </span>
+            </label>
+
+            <label class="opcao">
+              <input type="checkbox" name="tipo-pet" value="idosos" />
+              <span class="card">
+                <img src="../assets/img/icons/cruz.svg" alt="" />
+                <span class="texto">Idosos</span>
+                <span class="check">✓</span>
+              </span>
+            </label>
+
+            <label class="opcao">
+              <input type="checkbox" name="tipo-pet" value="deficientes" />
+              <span class="card">
+                <img src="../assets/img/icons/cruz.svg" alt="" />
+                <span class="texto">Deficientes</span>
+                <span class="check">✓</span>
+              </span>
+            </label>
+
+            <label class="opcao">
+              <input type="checkbox" name="tipo-pet" value="medicacao" />
+              <span class="card">
+                <img src="../assets/img/icons/cruz.svg" alt="" />
+                <span class="texto">Uso de medicação contínua</span>
+                <span class="check">✓</span>
+              </span>
+            </label>
           </div>
-        </section>
-      </form>
-    </main>
+        </div>
 
-    <footer id="footer-placeholder"></footer>
+        <div class="tempo-lar">
+          <h3>Tempo estimado de lar temporário</h3>
 
-    <script type="module" src="../js/script.js"></script>
-    -->
-  </body>
+          <div class="grid-tres">
+            <label class="opcao">
+              <input type="radio" name="tempo-lar" value="1-3-meses" />
+              <span class="card">
+                <span class="texto">1 a 3 meses</span>
+                <span class="check">✓</span>
+              </span>
+            </label>
+
+            <label class="opcao">
+              <input type="radio" name="tempo-lar" value="3-6-meses" />
+              <span class="card">
+                <span class="texto">3 a 6 meses</span>
+                <span class="check">✓</span>
+              </span>
+            </label>
+
+            <label class="opcao">
+              <input type="radio" name="tempo-lar" value="ate-achar-lar" />
+              <span class="card">
+                <span class="texto">Até achar um lar</span>
+                <span class="check">✓</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+      <div class="finalizar">
+        <label class="termos">
+          <input type="checkbox" name="termos" required />
+          <span class="termos__caixa"></span>
+          <span class="termos__texto">
+            Li e aceito os <a href="#">Termos de Uso</a> e a
+            <a href="#">Política de Privacidade.</a>
+          </span>
+        </label>
+
+        <button type="submit" class="btn-criar">Criar minha conta</button>
+
+        <p class="ja-tem-conta">
+          Já possui uma conta? <a href="#">Faça login.</a>
+        </p>
+      </div>
+    </form>
+  </main>
+
+  <footer id="footer-placeholder"></footer>
+
+  <script type="module" src="../js/script.js"></script>
+<!-- Widget VLibras -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+</body>
+
 </html>

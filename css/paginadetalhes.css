@@ -4,6 +4,11 @@ body {
   color: #464646;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
 .menu-perfil-maylon {
   position: relative;
   margin-left: auto;
@@ -47,7 +52,7 @@ body {
   font-size: 24px;
 }
 
-@media (min-width: 761px) {
+@media (min-width: 769px) {
   body #header-placeholder .header {
     left: 50vw;
   }
@@ -252,7 +257,7 @@ body {
   margin-top: 33px;
 }
 
-@media (min-width: 761px) {
+@media (min-width: 769px) {
   .acoes-maylon .botao-maylon:nth-child(1) {
     width: 122px;
   }
@@ -352,8 +357,36 @@ body {
   font-size: 16px;
 }
 
+@media (max-width: 1024px) {
+  .container-detalhes {
+    width: calc(100% - 40px);
+    padding-top: 148px;
+    font-size: 20px;
+  }
+
+  .container-detalhes h1 {
+    font-size: 42px;
+  }
+
+  .container-detalhes h2 {
+    font-size: 26px;
+  }
+
+  .galeria-maylon {
+    gap: 20px;
+  }
+
+  .card-apoio {
+    padding: 24px;
+  }
+
+  .card-apoio p {
+    font-size: 19px;
+  }
+}
+
 /* Celular */
-@media (max-width: 760px) {
+@media (max-width: 768px) {
   .perfil-maylon,
   .cards-apoio {
     grid-template-columns: 1fr;
@@ -426,7 +459,7 @@ body {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .header {
     width: calc(100% - 32px);
     margin: 16px auto 0;
@@ -436,5 +469,44 @@ body {
   #footer-placeholder footer {
     box-sizing: border-box;
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-detalhes {
+    width: calc(100% - 24px);
+    padding-top: 104px;
+    padding-bottom: 32px;
+    font-size: 15px;
+  }
+
+  .container-detalhes h1 {
+    font-size: 28px;
+  }
+
+  .container-detalhes h2 {
+    font-size: 20px;
+  }
+
+  .card-maylon {
+    padding: 14px;
+  }
+
+  .galeria-maylon {
+    gap: 8px;
+  }
+
+  .botao-maylon,
+  .acao-patinha .botao-maylon {
+    max-width: 100%;
+    font-size: 14px;
+  }
+
+  .card-apoio {
+    padding: 20px 16px;
+  }
+
+  .card-apoio p {
+    font-size: 17px;
   }
 }

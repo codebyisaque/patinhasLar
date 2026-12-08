@@ -26,6 +26,11 @@ background-color: #e65f57;
   box-sizing: border-box;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
 body {
   background: #fff0e8;
 }
@@ -502,8 +507,8 @@ body {
   }
 }
 
-/* ---------- Até 1023px (tablets) ---------- */
-@media (max-width: 1023px) {
+/* ---------- Até 1024px (tablets) ---------- */
+@media (max-width: 1024px) {
   /* Home 1 */
   .homeUm {
     height: auto;
@@ -559,8 +564,8 @@ body {
   }
 }
 
-/* ---------- Até 767px (celulares) ---------- */
-@media (max-width: 767px) {
+/* ---------- Até 768px (celulares) ---------- */
+@media (max-width: 768px) {
   /* Home 1 */
   .homeUm {
     min-height: 0;
@@ -673,5 +678,45 @@ body {
   }
   .cardsHomeCinco p {
     font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .homeUm .adotar-homeUm {
+    font-size: 1.9rem;
+  }
+
+  .homeUm .txt-homeUm {
+    font-size: 1rem;
+  }
+
+  .container-home button {
+    width: calc(100% - 48px);
+    max-width: 260px;
+  }
+
+  .homeTres h2,
+  .homeCinco h3 {
+    font-size: 1.7rem;
+  }
+
+  .homeQuatro {
+    padding: 16px;
+  }
+
+  .containerHomeQuatro h2 {
+    font-size: 1.7rem;
+  }
+
+  .textoHomeQuatro .botaoHomeQuatro {
+    width: 100%;
+  }
+
+  .homeCinco {
+    padding: 32px 16px;
+  }
+
+  .cardsHomeCinco {
+    border-radius: 22px;
   }
 }

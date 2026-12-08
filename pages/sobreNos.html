@@ -3,19 +3,22 @@
 
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="../assets/img/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/icons/favicon.svg" />
+  <link rel="shortcut icon" href="../assets/img/icons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="../assets/img/icons/site.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sobre nós</title>
   <link rel="stylesheet" href="../css/SobreNos.css" />
 </head>
 
 <body>
-  <header>
-    <nav>
-      <div class="gatos">
-        <div id="header-placeholder"></div>
-      </div>
-    </nav>
-  </header>
+
+  <header id="header-placeholder"></header>
+
+  <div class="gatos"></div>
+
 
   <search>
     <div class="texto">
@@ -143,7 +146,19 @@
   </section>
 
   <footer id="footer-placeholder"></footer>
-  <script type="module" src="/js/script.js"></script>
+
+  <script type="module" src="../js/script.js"></script>
+<!-- Widget VLibras -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
 </body>
 
 </html>

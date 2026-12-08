@@ -6,6 +6,11 @@
   box-sizing: border-box;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
 body {
   background: #fff0e8;
   font-family: 'Nunito', sans-serif;
@@ -14,11 +19,11 @@ body {
 
 .container-principal {
   width: 90%;
-  max-width: 1200px; /* Aumentado para comportar os 754px da sidebar + os cards ao lado */
+  max-width: 1200px;
   margin: 0px auto 70px;
   padding-top: 170px;
   display: grid;
-  grid-template-columns: 415px 1fr; /* Sidebar com 754px e o catálogo ocupando o restante */
+  grid-template-columns: 415px minmax(0, 1fr);
   gap: 70px;
   align-items: start;
 }
@@ -243,7 +248,7 @@ body {
 
 .grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(192px, 192px)); /* Mínimo de 192px e estica no espaço livre */
+  grid-template-columns: repeat(auto-fill, minmax(192px, 1fr));
   grid-auto-rows: 306px;
   gap: 67px;
 }
@@ -299,20 +304,94 @@ body {
   background: #ffbf51;
 }
 
-/* Responsividade: quando a tela for menor que 1100px, reduz a sidebar para não estourar a tela */
-@media (max-width: 1100px) {
+/* Tablet: reduz a sidebar para manter espaço para o catálogo */
+@media (max-width: 1024px) {
   .container-principal {
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 300px minmax(0, 1fr);
     gap: 25px;
+  }
+
+  .sidebar-filtros {
+    width: 100%;
   }
 }
 
 @media (max-width: 768px) {
   .container-principal {
     grid-template-columns: 1fr;
+    width: calc(100% - 32px);
+    gap: 28px;
+    padding-top: 120px;
+  }
+
+  .sidebar-filtros {
+    width: 100%;
+    min-height: auto;
+    gap: 24px;
+    padding: 28px 24px;
+  }
+
+  .sidebar-filtros h2 {
+    gap: 16px;
+    margin-bottom: 0;
   }
 
   .topo-catalogo {
+    align-items: center;
     flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .grid-cards {
+    gap: 24px;
+  }
+
+  .card-animal {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-principal {
+    width: calc(100% - 24px);
+    padding-top: 104px;
+    gap: 20px;
+  }
+
+  .sidebar-filtros {
+    padding: 22px 18px;
+    border-radius: 28px;
+  }
+
+  .sidebar-filtros h2 {
+    font-size: 22px;
+  }
+
+  .opcoes-porte {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .topo-catalogo {
+    align-items: stretch;
+  }
+
+  .pesquisa-container {
+    width: 100%;
+  }
+
+  .topo-catalogo h1 {
+    font-size: 24px;
+  }
+
+  .barra-pesquisa {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .grid-cards {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 306px;
+    gap: 18px;
   }
 }

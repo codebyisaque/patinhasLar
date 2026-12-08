@@ -3,6 +3,11 @@
 
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="../assets/img/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/icons/favicon.svg" />
+  <link rel="shortcut icon" href="../assets/img/icons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="../assets/img/icons/site.webmanifest" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +18,8 @@
 <body>
   <main class="container">
     <h1>Esqueceu sua senha?</h1>
-    <p>Não se preocupe! Vamos ajudar você a recuperar o acesso à sua conta para continuar fazendo parte dessa corrente de carinho pelos animais.</p>
+    <p>Não se preocupe! Vamos ajudar você a recuperar o acesso à sua conta para continuar fazendo parte dessa corrente
+      de carinho pelos animais.</p>
     <form novalidate>
       <div class="dado">
         <label for="email">E-mail cadastrado</label>
@@ -44,6 +50,17 @@
   </main>
 
   <script src="../js/script.js"></script>
+<!-- Widget VLibras -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
 </body>
 
 </html>

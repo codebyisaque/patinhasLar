@@ -37,60 +37,202 @@ Projeto desenvolvido como trabalho de conclusão do curso **Transforme-se** (rea
 ## 📁 Estrutura do Projeto
 
 ```text
-├── assets/
-│   └── img/
-│       ├── fotosHome/        # Imagens e ícones exclusivos da página inicial
-│       └── icons/            # Ícones gerais, redes sociais e logotipos
-├── components/               # Componentes reutilizáveis (header, headerlogado, footer)
-├── css/                      # Folhas de estilo organizadas por página/módulo
-│   ├── style.css
-│   ├── footerHeader.css
-│   ├── adocao.style.css
-│   ├── paginadetalhes.css
-│   ├── lartemporario.css
-│   ├── comofuncionaoapadrinhamento.css
-│   ├── InteressesGeral.css
-│   ├── cadastroDeUsuario.css
-│   ├── cadastroanimal.css
-│   ├── Login&RecuperarSenha.css
-│   ├── parcerias.css
-│   └── SobreNos.css
-├── js/
-│   └── script.js             # Scripts de interatividade da aplicação
-├── pages/                    # Páginas internas da aplicação
-│   ├── adocao.html
-│   ├── paginadetalhes.html
-│   ├── paginadetalhesDara.html
-│   ├── paginadetalhesMaylon.html
-│   ├── paginadetalhesNino.html
-│   ├── lartemporario.html
-│   ├── comofuncionaoapadrinhamento.html
-│   ├── InteresseAdoção.html
-│   ├── InteresseApadrinhar.html
-│   ├── InteresseLarTemp.html
-│   ├── cadastroDeUsuario.html
-│   ├── CadastroSucesso.html
-│   ├── cadastrodoanimal.html
-│   ├── login.html
-│   ├── RecuperarSenha.html
-│   ├── RecuperaçãoSenhaSucesso.html
-│   ├── parcerias.html
-│   └── sobreNos.html
-├── index.html                # Página principal
-└── README.md
+|   index.html
+|   README.md
+|   
++---.vscode
+|       launch.json
+|       settings.json
+|       
++---assets
+|   \---img
+|       |   Avatar.svg
+|       |   background-sobrenos.jpg
+|       |   background.png
+|       |   backgroundHome.png
+|       |   borda_animais_1408x3813.png
+|       |   bxs_home-heart.svg
+|       |   bxs_phone-call.svg
+|       |   Cadastro com Sucesso.svg
+|       |   Casinha-Interesse.svg
+|       |   ConfirmaþÒo do envio.svg
+|       |   CÔmera.svg
+|       |   dog.pagina.doacao.jpg
+|       |   Dog.svg
+|       |   Ellipse 10.svg
+|       |   Ellipse 9.svg
+|       |   Frame (1).png
+|       |   Frame (2).png
+|       |   Frame (3).png
+|       |   Frame (4).png
+|       |   Frame (5).png
+|       |   Frame (6).png
+|       |   Frame.png
+|       |   game-icons_dog-bowl.svg
+|       |   granplus.svg
+|       |   griddy-icons_health-cross.svg
+|       |   icon_google.svg
+|       |   Imagem (1).png
+|       |   Imagem (2).png
+|       |   imagem-apresentacao.png
+|       |   Imagem.png
+|       |   Imagem_login.jpg
+|       |   Logo.png
+|       |   mc.svg
+|       |   nutrilus.svg
+|       |   oboticario.svg
+|       |   pet love.svg
+|       |   sanol dog.svg
+|       |   unsplash_3Ex793Z3Vx0.svg
+|       |   WhatsApp Image 2026-11-16 at 23.02.26.jpg
+|       |   ═cone-Interesse.svg
+|       |   
+|       +---fotosAnimais
+|       |       dara1.png
+|       |       dara2.jpeg
+|       |       dara3.jpeg
+|       |       maylon1.jpeg
+|       |       maylon2.jpeg
+|       |       maylon3.jpeg
+|       |       nino1.jpeg
+|       |       nino2.jpeg
+|       |       nino3.jpeg
+|       |       
+|       +---fotosHome
+|       |       cachorroOculos.png
+|       |       CachorroRodinhas.png
+|       |       CalendarioIconHome.svg
+|       |       coracaoPata.svg
+|       |       Dara.png
+|       |       iconeCadeira.svg
+|       |       maoHome.svg
+|       |       Maylon.png
+|       |       NINO.png
+|       |       Seta.svg
+|       |       
+|       +---fotosMenuLogado
+|       |       Logout.svg
+|       |       patinhaMenu.svg
+|       |       Perfil.svg
+|       |       
+|       \---icons
+|               +.svg
+|               apadrinhe 1.svg
+|               apadrinhe 2.svg
+|               apartamento.svg
+|               apple-touch-icon.png
+|               avatarperfil.svg
+|               cachorro.svg
+|               Cadastro.svg
+|               camera.svg
+|               casa.svg
+|               casacoracao.svg
+|               casaestrela.svg
+|               casaHome.svg
+|               certo.svg
+|               coracao.svg
+|               coracaoPata.svg
+|               cruz.svg
+|               CÒes.svg
+|               dogHome.svg
+|               Facebook.svg
+|               favicon-96x96.png
+|               favicon.ico
+|               favicon.svg
+|               femea.svg
+|               Filhotes.svg
+|               formHome.svg
+|               fotoperfil.svg
+|               gato.svg
+|               Heart.svg
+|               Instagram.svg
+|               lapis.svg
+|               lixo.svg
+|               localizacao.svg
+|               Logo.svg
+|               LogoApenas.svg
+|               macho.svg
+|               maoHome.svg
+|               marley teste 1.avif
+|               marley teste 3.webp
+|               marley teste 4.webp
+|               patinha.svg
+|               poteracao.svg
+|               setasHome.svg
+|               site.webmanifest
+|               web-app-manifest-192x192.png
+|               web-app-manifest-512x512.png
+|               x.svg
+|               
++---components
+|       footer.html
+|       header.html
+|       headerlogado.html
+|       
++---css
+|       adocao.css
+|       cadastroanimal.css
+|       cadastroDeUsuario.css
+|       cadDeUsuarioDois.css
+|       comofuncionaoapadrinhamento.css
+|       dashboard.css
+|       editarperfil.css
+|       footerHeader.css
+|       InteressesGeral.css
+|       lartemporario.css
+|       Login&RecuperarSenha.css
+|       paginadetalhes.css
+|       parcerias.css
+|       perfildousuario.css
+|       SobreNos.css
+|       style.css
+|       
++---js
+|       script.js
+|       
+\---pages
+        adocao.html
+        cadastroDeUsuario.html
+        cadastrodoanimal.html
+        CadastroSucesso.html
+        cadDeUsuarioDois.html
+        comofuncionaoapadrinhamento.html
+        dashboard.html
+        editarperfil.html
+        InteresseAdoþÒo.html
+        InteresseApadrinhar.html
+        InteresseLarTemp.html
+        lartemporario.html
+        login.html
+        paginadetalhes.html
+        paginadetalhesDara.html
+        paginadetalhesMaylon.html
+        paginadetalhesNino.html
+        parcerias.html
+        perfilatualizado.html
+        perfildousuario.html
+        RecuperarSenha.html
+        RecuperaþÒoSenhaSucesso.html
+        sobreNos.html
+        
 ```
 
 ---
 
-## 🚀 Como Executar o Projeto
+## 🌐 Acesse o Projeto Online
+
+Você pode visualizar o site funcionando diretamente pelo navegador através do GitHub Pages:
+
+👉 **[Acessar PatinhasLar](https://codebyisaque.github.io/patinhasLar/)**
+
+---
+
+## 🚀 Como Executar Localmente
 
 1. Clone este repositório:
-   ```bash
-   git clone [https://github.com/seu-usuario/patinhas-lar.git](https://github.com/seu-usuario/patinhas-lar.git)
-   ```
-2. Acesse a pasta do projeto e abra-a no seu editor de código (ex.: VS Code).
-3. Inicie o arquivo `index.html` utilizando a extensão **Live Server** *(recomendado para o carregamento correto dos arquivos em `components/`)* ou abra diretamente no navegador.
-
+```bash
+git clone https://github.com/codebyisaque/patinhasLar.git
+```
 ---
 
 ## 🎓 Contexto Acadêmico
