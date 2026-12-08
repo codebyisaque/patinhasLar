@@ -28,7 +28,7 @@ input {
 }
 .conteiner h1,
 .conteiner h2,
-.conteiner h3{
+.conteiner h3 {
   font-family: 'Fredoka', 'nunito', sans-serif;
   font-weight: 700;
   color: #464646;
@@ -43,7 +43,7 @@ input {
   color: #464646;
 }
 
-.conteiner h5{
+.conteiner h5 {
   font-family: 'nunito', 'fredoka', Arial, Helvetica, sans-serif;
   color: #464646;
   font-weight: bold;
@@ -82,7 +82,7 @@ input {
 }
 
 .titulo img {
-  grid-row: 1 / span 2;   
+  grid-row: 1 / span 2;
   width: 28px;
   height: 28px;
   align-self: center;
@@ -103,7 +103,7 @@ input {
   font-size: 0.95rem;
   color: #6b6b6b;
 }
-.radio{
+.radio {
   font-family: 'Nunito', sans-serif;
   font-weight: 300;
 }
@@ -201,13 +201,13 @@ h5 {
 }
 
 .resident .linha-cadois {
-  display: block;          
+  display: block;
   width: 100%;
 }
 
 .resident .opcoes {
   display: grid;
-  grid-template-columns: 1fr 1fr;  
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
   width: 100%;
 }
@@ -220,7 +220,7 @@ h5 {
 .resident .opcao .card {
   display: flex;
   align-items: center;
-  justify-content: space-between;  
+  justify-content: space-between;
   width: 100%;
   box-sizing: border-box;
   padding: 12px 16px;
@@ -245,13 +245,13 @@ h5 {
 }
 
 .outos .linha {
-  display: block;         
+  display: block;
   width: 100%;
 }
 
 .outos .linha .opcoes {
   display: grid;
-  grid-template-columns: 1fr 1fr;  
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
   width: 100%;
 }
@@ -274,12 +274,12 @@ h5 {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 100%;          
+  width: 100%;
 }
 
 .outos .input-texto input {
   width: 100%;
-  box-sizing: border-box; 
+  box-sizing: border-box;
   padding: 16px 20px;
   border: 1px solid #464646;
   border-radius: 10px;
@@ -289,7 +289,7 @@ h5 {
 .tipo-de-pet .grid-tres,
 .tempo-lar .grid-tres {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); 
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   width: 100%;
 }
@@ -299,7 +299,6 @@ h5 {
   display: block;
   width: 100%;
 }
-
 
 .tipo-de-pet .opcao input,
 .tempo-lar .opcao input {
@@ -332,7 +331,6 @@ h5 {
 .tempo-lar .texto {
   flex: 1;
 }
-
 
 .tipo-de-pet .check,
 .tempo-lar .check {
@@ -368,7 +366,6 @@ h5 {
   width: 100%;
 }
 
-
 .termos {
   display: flex;
   align-items: center;
@@ -396,7 +393,7 @@ h5 {
 }
 
 .termos input:checked + .termos__caixa::after {
-  content: "✓";
+  content: '✓';
   font-size: 0.9rem;
   line-height: 1;
 }
@@ -420,17 +417,19 @@ h5 {
   border: none;
   border-radius: 20px;
   background: #ff756d;
-  color: #3a3a3a;
+  color: #fff;
   font-family: 'nunito', 'fredoka', Arial, Helvetica, sans-serif;
   font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  transition: filter 0.2s, transform 0.2s;
+  transition: 0.3s ease;
 }
 
 .btn-criar:hover {
-  filter: brightness(0.95);
+  letter-spacing: 0.02rem;
+  transform: scale(1.03);
+  background-color: #e65f57;
 }
 
 .btn-criar:active {
@@ -568,33 +567,31 @@ h5 {
   cursor: pointer;
 }
 
-.google-g {
-  color: #4285f4 !important;
-  font-family: Arial, sans-serif !important;
-  font-size: 18px;
-  font-weight: 700;
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: 96px;
+  height: 38px;
+  padding: 0 16px;
+  margin: 0 0 20px 0;
+  background-color: #fad383;
+  border: 1px solid #464646;
+  border-radius: 12px;
+  transition: 0.3s ease;
 }
 
-@media (max-width: 1024px) {
-  .conteiner {
-    width: calc(100% - 32px);
-    margin-top: 100px;
-    margin-bottom: 40px;
-    padding: 22px 18px;
-  }
+.voltar:hover {
+  background-color: #e8bc68;
+}
 
-  .linha-cadois {
-    gap: 12px;
-  }
-
-  .opcoes-horas {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .tipo-de-pet .grid-tres,
-  .tempo-lar .grid-tres {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.voltar a {
+  margin: 0;
+  font-family: 'Fredoka', 'Nunito', Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #464646;
 }
 
 @media (max-width: 768px) {
@@ -615,22 +612,22 @@ h5 {
   .linha-cadois,
   .resident .opcoes,
   .outos .linha .opcoes,
+  .securyte .opcoes,
   .tipo-de-pet .grid-tres,
   .tempo-lar .grid-tres {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .resident .opcoes,
-  .outos .linha .opcoes {
-    display: grid;
-  }
-
-  .linha-cadois {
-    display: grid;
+  .securyte .opcao,
+  .securyte .card,
+  .securyte .texto {
+    width: 100%;
+    min-width: 0;
   }
 
   .opcoes-horas {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .card {
@@ -658,6 +655,7 @@ h5 {
   .opcoes-horas,
   .resident .opcoes,
   .outos .linha .opcoes,
+  .securyte .opcoes,
   .tipo-de-pet .grid-tres,
   .tempo-lar .grid-tres {
     grid-template-columns: minmax(0, 1fr);

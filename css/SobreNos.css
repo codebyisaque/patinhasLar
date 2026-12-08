@@ -241,120 +241,137 @@ max-width: 1100px;
     background-color: #e8bc68;
 }
 
-@media (max-width: 1024px) {
-    .linha-contato:nth-of-type(3),
-    .linha-contato:nth-of-type(4) {
-        transform: none;
-    }
-
-    .linha-contato {
-        grid-template-columns: minmax(0, 350px) minmax(0, 190px);
-        gap: 20px;
-    }
-
-    .linha-contato .rosa {
-        width: 100% !important;
-        max-width: 100%;
-        margin-bottom: 24px;
-    }
-}
-
 @media (max-width: 768px) {
+  .texto,
+  .quadrados-rosa {
+    width: 72%;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-    .texto {
-        width: 90%;
-    }
+  .caixa,
+  .caixa2,
+  .caixa3 {
+    width: 100%;
+    max-width: 460px;
+    padding: 8px 24px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-    .caixa,
-    .caixa2,
-    .caixa3 {
-        width: min(100%, 550px);
-        max-width: 100%;
-    }
+  .titulinho {
+    font-size: 1.75rem;
+  }
 
-    .linha-contato {
-        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-        width: 100%;
-        max-width: 100%;
-        gap: 12px;
-    }
+  .textinho {
+    width: 100%;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-    .linha-contato .rosa {
-        width: 100% !important;
-        min-width: 0;
-        min-height: 180px !important;
-        padding: 15px !important;
-        margin-bottom: 0;
-    }
+  .linha-contato {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    width: 100%;
+    max-width: 100%;
+    gap: 16px;
+  }
 
-    .linha-contato .circulo {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1;
-    }
+  .linha-contato .rosa {
+    width: 100% !important;
+    min-width: 0;
+    min-height: 210px !important;
+    padding: 26px 18px !important;
+    margin-bottom: 0;
+  }
 
-    .linha-contato:nth-of-type(3),
-    .linha-contato:nth-of-type(4) {
-        transform: none;
-    }
+  .linha-contato .circulo {
+    width: min(100%, 175px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .linha-contato:nth-of-type(3),
+  .linha-contato:nth-of-type(4) {
+    transform: none;
+  }
 }
 
 @media (max-width: 480px) {
-    .quadrados-rosa {
-        padding: 20px 12px;
-    }
+  .texto,
+  .quadrados-rosa {
+    width: 72%;
+    padding-left: 0;
+    padding-right: 0;
+  }
 
-    .quadrados-rosa .linha-contato {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-    }
+  .quadrados-rosa {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
 
-    .quadrados-rosa .linha-contato > .rosa {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        min-height: 0 !important;
-        padding: 10px !important;
-    }
+  .caixa,
+  .caixa2,
+  .caixa3 {
+    width: 100%;
+    max-width: 360px;
+    padding: 7px 18px;
+  }
 
-    .quadrados-rosa .linha-contato > .circulo {
-        width: min(100%, 220px) !important;
-        justify-self: center;
-    }
+  .titulinho {
+    font-size: 1.35rem;
+  }
 
-    .textinho {
-        width: calc(100% - 32px);
-    }
+  .textinho {
+    width: 100%;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background-color: rgba(255, 240, 232, 0.85);
+  }
 
-    .quadrados-rosa .branco {
-        font-size: clamp(11px, 3.2vw, 15px);
-    }
+  .quadrados-rosa .linha-contato {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
 
-    .quadrados-rosa .numero2 {
-        font-size: clamp(10px, 3vw, 15px);
-    }
+  .quadrados-rosa .linha-contato > .rosa {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 190px !important;
+    padding: 24px 16px !important;
+  }
 
-    .quadrados-rosa .telefone-linha {
-        gap: 5px;
-        flex-wrap: wrap;
-    }
+  .quadrados-rosa .linha-contato > .circulo {
+    width: min(100%, 155px) !important;
+    justify-self: center;
+  }
 
-    .quadrados-rosa .telephone {
-        width: 18px;
-        height: 18px;
-    }
+  .quadrados-rosa .branco {
+    font-size: clamp(11px, 3.2vw, 15px);
+  }
 
+  .quadrados-rosa .numero2 {
+    font-size: clamp(10px, 3vw, 15px);
+  }
 
-    .caixa,
-    .caixa2,
-    .caixa3 {
-        width: calc(100% - 32px);
-        max-width: 400px;
-    }
+  .quadrados-rosa .telefone-linha {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
 
-    .botao {
-        width: 110px;
-        padding: 5px 12px;
-        font-size: 0.85rem;
-    }
+  .quadrados-rosa .telephone {
+    width: 18px;
+    height: 18px;
+  }
+
+  .botao {
+    width: 110px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+  }
 }
+

@@ -158,13 +158,17 @@ body {
   transform: none;
 }
 
-.input-icone.erro-vazio input {
+.input-icone.erro-vazio input,
+.input-icone.erro-vazio:focus {
   border-color: #ff746c;
+  outline: none;
 }
 
-.input-icone.erro-invalido input{
+.input-icone.erro-invalido input,
+.input-icone.erro-invalido:focus {
   border-color: #ff746c;
   border-style: dashed;
+  outline: none;
 }
 
 .mensagem-erro{

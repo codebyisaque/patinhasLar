@@ -106,13 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const usuarioLogado = sessionStorage.getItem('usuarioLogado') === 'true';
   loadComponent(
     'header-placeholder',
-    usuarioLogado ? 'headerlogado.html' : 'header.html'
+    usuarioLogado ? 'headerlogado.html' : 'header.html',
   );
 
   // Lógica da tela de login
   const email = document.getElementById('email');
   const senha = document.getElementById('senha');
   const botaoEntrar = document.querySelector('.btn-normal');
+  const formLogin = botaoEntrar?.closest('form');
 
   function atualizarHeader() {
     const camposPreenchidos =
@@ -120,23 +121,29 @@ document.addEventListener('DOMContentLoaded', () => {
       (senha?.value.trim().length || 0) > 0;
     const logado = sessionStorage.getItem('usuarioLogado') === 'true';
 
-    loadComponent(
-      'header-placeholder',
-      camposPreenchidos || logado ? 'headerlogado.html' : 'header.html'
-    );
+    if (typeof loadComponent === 'function') {
+      loadComponent(
+        'header-placeholder',
+        camposPreenchidos || logado ? 'headerlogado.html' : 'header.html',
+      );
+    }
   }
 
   email?.addEventListener('input', atualizarHeader);
   senha?.addEventListener('input', atualizarHeader);
 
-  botaoEntrar?.addEventListener('click', (evento) => {
-    if (email?.value.trim() && senha?.value.trim()) {
-      sessionStorage.setItem('usuarioLogado', 'true');
-    } else {
+  if (senha && formLogin) {
+    formLogin.addEventListener('submit', (evento) => {
       evento.preventDefault();
-      alert('Preencha o e-mail e a senha para entrar.');
-    }
-  });
+
+      if (email?.value.trim() && senha?.value.trim()) {
+        sessionStorage.setItem('usuarioLogado', 'true');
+        window.location.href = '../index.html'; // <-- aqui!
+      } else {
+        alert('Preencha o e-mail e a senha para entrar.');
+      }
+    });
+  }
 
   // Lógica do olho da senha
   const botaoOlhoSenha = document.getElementById('OlhoSenha');
@@ -154,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     botaoOlhoSenha?.setAttribute(
       'aria-label',
-      mostrar ? 'Ocultar senha' : 'Mostrar senha'
+      mostrar ? 'Ocultar senha' : 'Mostrar senha',
     );
   }
 
@@ -177,7 +184,10 @@ document.addEventListener('click', (event) => {
   if (botaoMenu) {
     const aberto = menuPainel.classList.toggle('aberto');
     botaoAtual.setAttribute('aria-expanded', String(aberto));
-    botaoAtual.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    botaoAtual.setAttribute(
+      'aria-label',
+      aberto ? 'Fechar menu' : 'Abrir menu',
+    );
     return;
   }
 
@@ -213,3 +223,128 @@ document.addEventListener('click', (event) => {
     botaoFiltro.classList.toggle('ativo');
   }
 });
+
+(() => {
+  const emailInput = document.getElementById('email');
+  const erroEmail = document.getElementById('erroEmail');
+  const fromRecuperar = emailInput?.closest('form');
+
+  if (!fromRecuperar || !emailInput || !erroEmail) return;
+
+  const wrapperEmail = emailInput.closest('.input-icone');
+  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  let animacaoGiro = null;
+  let timerRedirecionamento = null;
+
+  function limparErro() {
+    wrapperEmail?.classList.remove('erro-vazio', 'erro-invalido');
+    erroEmail.textContent = '';
+    erroEmail.classList.remove('ativo');
+  }
+
+  function resetarEstadoEnvio() {
+    const statusCarregando = document.getElementById('statusCarregando');
+    const iconeCarregando = statusCarregando?.querySelector('i');
+    const btnEnviar = document.getElementById('btnEnviar');
+
+    clearTimeout(timerRedirecionamento);
+    timerRedirecionamento = null;
+
+    if (animacaoGiro) {
+      animacaoGiro.kill();
+      animacaoGiro = null;
+    }
+
+    if (statusCarregando) {
+      statusCarregando.classList.remove('ativo');
+      statusCarregando.style.opacity = '';
+      statusCarregando.style.transform = '';
+    }
+
+    if (iconeCarregando && typeof gsap !== 'undefined') {
+      gsap.killTweensOf(iconeCarregando);
+      gsap.set(iconeCarregando, { rotation: 0, clearProps: 'transform' });
+    }
+
+    if (btnEnviar) {
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = 'Enviar instruções';
+    }
+  }
+
+  resetarEstadoEnvio();
+  window.addEventListener('pageshow', resetarEstadoEnvio);
+
+  emailInput.addEventListener('input', limparErro);
+
+  fromRecuperar.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    limparErro();
+    resetarEstadoEnvio();
+
+    const valor = emailInput.value.trim();
+
+    if (!valor) {
+      wrapperEmail?.classList.add('erro-vazio');
+      emailInput.blur();
+      return;
+    }
+
+    if (!regexEmail.test(valor)) {
+      wrapperEmail?.classList.add('erro-invalido');
+      emailInput.blur();
+      erroEmail.textContent =
+        '! Digite um e-mail válido, como nome@exemplo.com.';
+      erroEmail.classList.add('ativo');
+
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo(
+          erroEmail,
+          { opacity: 0, y: -6 },
+          { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' },
+        );
+      }
+
+      return;
+    }
+
+    const statusCarregando = document.getElementById('statusCarregando');
+    const iconeCarregando = statusCarregando?.querySelector('i');
+    const btnEnviar = document.getElementById('btnEnviar');
+    const paginaSucesso = './RecuperacaoSenhaSucesso.html';
+
+    if (btnEnviar) {
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = 'Enviando instruções…';
+    }
+
+    if (statusCarregando) {
+      statusCarregando.classList.add('ativo');
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo(
+          statusCarregando,
+          { opacity: 0, y: -6 },
+          { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' },
+        );
+      }
+    }
+
+    if (iconeCarregando && typeof gsap !== 'undefined') {
+      animacaoGiro = gsap.to(iconeCarregando, {
+        rotation: 360,
+        duration: 1,
+        repeat: -1,
+        ease: 'none',
+      });
+    }
+
+    timerRedirecionamento = setTimeout(() => {
+      if (animacaoGiro) {
+        animacaoGiro.kill();
+        animacaoGiro = null;
+      }
+      window.location.href = paginaSucesso;
+    }, 2500);
+  });
+})();

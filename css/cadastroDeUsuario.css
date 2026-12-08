@@ -235,7 +235,8 @@ a {
   margin: 20px auto;
   background-color: #fad383;
   border: #464646 solid 1px;
-  border-radius: 20px;
+  border-radius: 16px;
+  transition: 0.3s ease;
 }
 
 .continue a {
@@ -243,6 +244,13 @@ a {
   font-family: 'fredoka', 'nunito', Arial, Helvetica, sans-serif;
   font-weight: 700;
   font-size: 1.125rem;
+}
+
+.continue:hover {
+    background-color: #e8bc68;
+  letter-spacing: 0.02rem;
+  transform: scale(1.03);
+
 }
 
 @media (max-width: 1024px) {

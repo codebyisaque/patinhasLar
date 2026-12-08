@@ -385,7 +385,6 @@ svg {
   }
 }
 
-/* Celular */
 @media (max-width: 768px) {
   .perfil-maylon,
   .cards-apoio {
@@ -460,53 +459,19 @@ svg {
 }
 
 @media (max-width: 768px) {
-  .header {
-    width: calc(100% - 32px);
-    margin: 16px auto 0;
-  }
-
-  #footer-placeholder,
-  #footer-placeholder footer {
-    box-sizing: border-box;
-    width: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .container-detalhes {
-    width: calc(100% - 24px);
-    padding-top: 104px;
-    padding-bottom: 32px;
-    font-size: 15px;
-  }
-
-  .container-detalhes h1 {
-    font-size: 28px;
-  }
-
-  .container-detalhes h2 {
-    font-size: 20px;
-  }
-
-  .card-maylon {
-    padding: 14px;
-  }
-
   .galeria-maylon {
-    gap: 8px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 14px;
+    aspect-ratio: auto;
   }
 
-  .botao-maylon,
-  .acao-patinha .botao-maylon {
-    max-width: 100%;
-    font-size: 14px;
+  .galeria-maylon figure {
+    aspect-ratio: 4 / 3;
+    min-height: 180px;
   }
 
-  .card-apoio {
-    padding: 20px 16px;
-  }
-
-  .card-apoio p {
-    font-size: 17px;
+  .galeria-maylon figure:first-child {
+    grid-column: auto;
   }
 }
