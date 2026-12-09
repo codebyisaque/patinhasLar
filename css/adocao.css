@@ -41,7 +41,6 @@ body {
   justify-content: space-between;
 }
 
-/* Cabeçalho "Filtros" com o ícone */
 .sidebar-filtros h2 {
   display: flex;
   align-items: center;
@@ -59,7 +58,6 @@ body {
   height: 42px;
 }
 
-/* Blocos de cada pergunta */
 .grupo-filtro {
   margin-bottom: 22px;
 }
@@ -75,10 +73,10 @@ body {
   margin-bottom: 16px;
 }
 
-/* --- PORTE DO ANIMAL (círculos com tamanhos crescentes) --- */
+
 .opcoes-porte {
   display: flex;
-  align-items: flex-end; /* Alinha as bases dos círculos de tamanhos diferentes */
+  align-items: flex-end;
   justify-content: flex-start;
   gap: 32px;
 }
@@ -97,7 +95,6 @@ body {
   cursor: pointer;
 }
 
-/* Base comum dos círculos das patinhas */
 .opcoes-porte button i,
 .opcoes-porte button svg {
   border: 1.5px solid #3D3A39;
@@ -109,7 +106,6 @@ body {
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-/* Tamanhos crescentes iguais aos do Figma */
 .porte-pequeno {
   width: 46px;
   height: 46px;
@@ -128,13 +124,11 @@ body {
   font-size: 34px;
 }
 
-/* Estado selecionado (amarelo) */
 .opcoes-porte button.ativo i,
 .opcoes-porte button.ativo svg {
   background-color: #F4CE7A;
 }
 
-/* --- QUAL IDADE? --- */
 .campo-idade {
   display: flex;
   align-items: center;
@@ -161,7 +155,6 @@ body {
   color: #3D3A39;
 }
 
-/* --- ESPÉCIE, SEXO E MODALIDADE --- */
 .opcoes-especie,
 .opcoes-sexo,
 .opcoes-modalidade {
@@ -196,7 +189,6 @@ body {
   transition: background-color 0.2s ease;
 }
 
-/* Estado selecionado (amarelo) */
 .opcoes-especie button.ativo,
 .opcoes-sexo button.ativo,
 .opcoes-modalidade button.ativo {
@@ -262,11 +254,12 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  height: 100%;
 }
 
 .foto-animal {
   width: 100%;
-  height: 155px; /* Aumentado levemente para ficar proporcional à nova altura de 306px */
+  height: 155px;
   object-fit: cover;
   border-radius: 40px;
   margin-bottom: 8px;
@@ -285,7 +278,7 @@ body {
 .card-animal p {
   font-size: 10px;
   line-height: 1.4;
-  margin: 5px 0 12px;
+  margin: 5px 0 8px;
 }
 
 .btn-adotar {
@@ -298,10 +291,13 @@ body {
   font-size: 11px;
   font-weight: bold;
   margin-top: auto;
+  transition: 0.3s ease;
 }
 
 .btn-adotar:hover {
   background: #ffbf51;
+  letter-spacing: 0.02rem;
+  transform: scale(1.03);
 }
 
 @media (max-width: 1024px) {
