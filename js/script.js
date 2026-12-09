@@ -431,7 +431,7 @@ document.addEventListener('click', (event) => {
     });
   });
 
-  function comprimirImagemParaBase64(arquivo, maxLargura = 800, qualidade = 0.72) {
+  function comprimirImagemParaBase64(arquivo, maxLargura = 640, qualidade = 0.58) {
     return new Promise((resolve, reject) => {
       const leitor = new FileReader();
 
@@ -474,11 +474,14 @@ document.addEventListener('click', (event) => {
       return marcado.value.trim();
     }
 
-    // Fallback caso algum estilo ou clique tenha marcado apenas visualmente
     const opcoes = formAnimal.querySelectorAll('input[name="finalidade"]');
     for (const input of opcoes) {
       const label = formAnimal.querySelector(`label[for="${input.id}"]`);
-      if (input.checked || label?.classList.contains('ativo') || label?.classList.contains('selecionado')) {
+      if (
+        input.checked ||
+        label?.classList.contains('ativo') ||
+        label?.classList.contains('selecionado')
+      ) {
         return input.value.trim();
       }
     }
@@ -569,7 +572,9 @@ document.addEventListener('click', (event) => {
       }
 
       const fotos = await Promise.all(
-        dados.arquivosFotos.map((arquivo) => comprimirImagemParaBase64(arquivo)),
+        dados.arquivosFotos.map((arquivo) =>
+          comprimirImagemParaBase64(arquivo, 640, 0.58),
+        ),
       );
 
       await addDoc(collection(dbFirestore, 'animais'), {
@@ -599,7 +604,8 @@ document.addEventListener('click', (event) => {
       window.location.href = './dashboard.html';
     } catch (erro) {
       console.error('Erro ao salvar animal:', erro);
-      alert('Não foi possível concluir o cadastro. Veja o console para detalhes.');
+      const detalheErro = erro?.message || erro?.code || String(erro);
+      alert(`Não foi possível concluir o cadastro.\nMotivo: ${detalheErro}`);
       if (btnEnviar) {
         btnEnviar.disabled = false;
         btnEnviar.textContent = 'Finalizar Cadastro';
