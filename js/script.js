@@ -471,48 +471,64 @@ document.addEventListener('click', (event) => {
       return canvas.toDataURL('image/jpeg', qualidade);
     }
 
+    function carregarImagemPorUrl(url, revogarDepois = false) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const resultado = desenharNoCanvas(
+              img,
+              img.naturalWidth || img.width,
+              img.naturalHeight || img.height,
+            );
+            if (revogarDepois) URL.revokeObjectURL(url);
+            resolve(resultado);
+          } catch (err) {
+            if (revogarDepois) URL.revokeObjectURL(url);
+            reject(err);
+          }
+        };
+        img.onerror = () => {
+          if (revogarDepois) URL.revokeObjectURL(url);
+          reject(new Error(`Erro ao carregar a imagem de ${rotuloFoto}.`));
+        };
+        img.src = url;
+      });
+    }
+
     if (typeof createImageBitmap === 'function') {
       try {
         const bitmap = await createImageBitmap(arquivo);
         return desenharNoCanvas(bitmap, bitmap.width, bitmap.height);
       } catch (_) {
-        // Segue para o fallback com FileReader
       }
     }
 
-    return new Promise((resolve, reject) => {
-      const leitor = new FileReader();
+    try {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const leitor = new FileReader();
+        leitor.onload = (e) => resolve(String(e.target?.result || ''));
+        leitor.onerror = () => reject(new Error('Falha no FileReader'));
+        leitor.readAsDataURL(arquivo);
+      });
 
-      leitor.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          try {
-            resolve(
-              desenharNoCanvas(
-                img,
-                img.naturalWidth || img.width,
-                img.naturalHeight || img.height,
-              ),
-            );
-          } catch (errCanvas) {
-            reject(errCanvas);
-          }
-        };
+      if (dataUrl && dataUrl.startsWith('data:image')) {
+        return await carregarImagemPorUrl(dataUrl, false);
+      }
+    } catch (_) {
+    }
 
-        img.onerror = () =>
-          reject(new Error(`Erro ao carregar a imagem de ${rotuloFoto}.`));
-        img.src = String(e.target?.result || '');
-      };
-
-      leitor.onerror = () =>
-        reject(
-          new Error(
-            `Erro ao ler o arquivo de ${rotuloFoto} (verifique se a foto está salva localmente no aparelho).`,
-          ),
-        );
-
-      leitor.readAsDataURL(arquivo);
-    });
+    try {
+      const buffer = await arquivo.arrayBuffer();
+      const tipo = arquivo.type || 'image/jpeg';
+      const blob = new Blob([buffer], { type: tipo });
+      const blobUrl = URL.createObjectURL(blob);
+      return await carregarImagemPorUrl(blobUrl, true);
+    } catch (_) {
+      throw new Error(
+        `Erro ao ler o arquivo de ${rotuloFoto} (verifique se a foto está salva localmente no aparelho).`,
+      );
+    }
   }
 
   function obterFinalidadeSelecionada() {
