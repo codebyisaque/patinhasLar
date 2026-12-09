@@ -431,39 +431,86 @@ document.addEventListener('click', (event) => {
     });
   });
 
-  function comprimirImagemParaBase64(arquivo, maxLargura = 640, qualidade = 0.58) {
+  async function comprimirImagemParaBase64(
+    arquivo,
+    maxLargura = 640,
+    qualidade = 0.58,
+    rotuloFoto = 'foto',
+  ) {
+    if (!arquivo || arquivo.size === 0) {
+      throw new Error(`O arquivo de ${rotuloFoto} está vazio ou indisponível.`);
+    }
+
+    function desenharNoCanvas(imgOuBitmap, larguraOrigem, alturaOrigem) {
+      let width = larguraOrigem;
+      let height = alturaOrigem;
+
+      if (!width || !height) {
+        throw new Error(`Dimensões inválidas em ${rotuloFoto}.`);
+      }
+
+      if (width > maxLargura) {
+        height = Math.round((height * maxLargura) / width);
+        width = maxLargura;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        throw new Error('Não foi possível inicializar o canvas.');
+      }
+
+      ctx.drawImage(imgOuBitmap, 0, 0, width, height);
+      if (typeof imgOuBitmap.close === 'function') {
+        imgOuBitmap.close();
+      }
+
+      return canvas.toDataURL('image/jpeg', qualidade);
+    }
+
+    if (typeof createImageBitmap === 'function') {
+      try {
+        const bitmap = await createImageBitmap(arquivo);
+        return desenharNoCanvas(bitmap, bitmap.width, bitmap.height);
+      } catch (_) {
+        // Segue para o fallback com FileReader
+      }
+    }
+
     return new Promise((resolve, reject) => {
       const leitor = new FileReader();
 
       leitor.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          let { width, height } = img;
-
-          if (width > maxLargura) {
-            height = Math.round((height * maxLargura) / width);
-            width = maxLargura;
+          try {
+            resolve(
+              desenharNoCanvas(
+                img,
+                img.naturalWidth || img.width,
+                img.naturalHeight || img.height,
+              ),
+            );
+          } catch (errCanvas) {
+            reject(errCanvas);
           }
-
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-
-          const ctx = canvas.getContext('2d');
-          if (!ctx) {
-            reject(new Error('Não foi possível inicializar o canvas.'));
-            return;
-          }
-
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', qualidade));
         };
 
-        img.onerror = () => reject(new Error('Erro ao carregar a imagem selecionada.'));
-        img.src = e.target?.result;
+        img.onerror = () =>
+          reject(new Error(`Erro ao carregar a imagem de ${rotuloFoto}.`));
+        img.src = String(e.target?.result || '');
       };
 
-      leitor.onerror = () => reject(new Error('Erro ao ler o arquivo da foto.'));
+      leitor.onerror = () =>
+        reject(
+          new Error(
+            `Erro ao ler o arquivo de ${rotuloFoto} (verifique se a foto está salva localmente no aparelho).`,
+          ),
+        );
+
       leitor.readAsDataURL(arquivo);
     });
   }
@@ -572,8 +619,8 @@ document.addEventListener('click', (event) => {
       }
 
       const fotos = await Promise.all(
-        dados.arquivosFotos.map((arquivo) =>
-          comprimirImagemParaBase64(arquivo, 640, 0.58),
+        dados.arquivosFotos.map((arquivo, idx) =>
+          comprimirImagemParaBase64(arquivo, 640, 0.58, `foto ${idx + 1}`),
         ),
       );
 

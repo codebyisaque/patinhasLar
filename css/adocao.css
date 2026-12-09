@@ -313,91 +313,70 @@ body {
 
 @media (max-width: 768px) {
   .container-principal {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: calc(100% - 32px);
-    gap: 28px;
+    gap: 24px;
     padding-top: 120px;
   }
 
   .sidebar-filtros {
     width: 100%;
-    min-height: auto;
-    gap: 24px;
-    padding: 28px 24px;
+    max-width: 100%;
   }
 
-  .sidebar-filtros h2 {
-    gap: 16px;
-    margin-bottom: 0;
-  }
-
-  .topo-catalogo {
-    align-items: center;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
-  }
-
-  .grid-cards {
-    gap: 24px;
-  }
-
-  .card-animal {
+  .conteudo-adicao {
+    width: 100%;
     min-width: 0;
   }
 
-  .foto-animal{
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card-animal {
     width: 100%;
-    height: 190px;
-    object-fit: cover;
-    object-position: center 20%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .btn-adotar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 }
 
 @media (max-width: 480px) {
   .container-principal {
     width: calc(100% - 24px);
-    padding-top: 104px;
+    padding-top: 112px;
     gap: 20px;
-  }
-
-  .sidebar-filtros {
-    padding: 22px 18px;
-    border-radius: 28px;
-  }
-
-  .sidebar-filtros h2 {
-    font-size: 22px;
-  }
-
-  .opcoes-porte {
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .topo-catalogo {
-    align-items: stretch;
-  }
-
-  .pesquisa-container {
-    width: 100%;
-  }
-
-  .topo-catalogo h1 {
-    font-size: 24px;
-  }
-
-  .barra-pesquisa {
-    width: 100%;
-    max-width: 100%;
   }
 
   .grid-cards {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
-  .foto-animal{
-    height: 210px;
+  .card-animal {
+    padding: 12px 8px;
+    border-radius: 28px;
+  }
+
+  .btn-adotar {
+    padding: 6px 10px;
+    font-size: 0.72rem;
   }
 }
